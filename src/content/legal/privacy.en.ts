@@ -11,7 +11,7 @@ import type { LegalDoc } from './types';
 const doc: LegalDoc = {
   title: 'Privacy policy',
   description: 'What Aiora collects, why, who it’s shared with, and how to delete it.',
-  updated: '30 October 2026',
+  updated: '4 December 2026',
   summaryTitle: 'The short version',
   summary: [
     'We collect what Aiora needs to plan your days: your account, your answers, your plan, your thoughts and lists, and, if you add them, your photos.',
@@ -42,6 +42,7 @@ const doc: LegalDoc = {
         '**Sign-in sessions.** For each device you’re signed in on, the IP address and device details it signed in from, so we can keep your account secure and sign a device out.',
         '**Device and usage.** The identifier we need to send you push notifications, your device platform, how many AI plans you’ve generated this month, and app usage events (for example, which screens are opened and which features are used). Usage events describe what you did in the app, not what you wrote. On Android, if you installed Aiora from a link someone shared, we also record which campaign and share code that link carried. If the app crashes, it sends a crash report with your device model, operating system, app version and the screen you were on.',
         '**Approximate location, if you allow it.** Used only to show the weather on your home screen. It’s sent to our weather provider, and your phone’s own location service may turn it into a place name. We don’t store it.',
+        '**Snap out, on Android, if you turn it on.** To notice a long scroll, Aiora checks how long the apps you picked have been open, using Android’s usage access, which you grant in your phone’s settings. That stays on your phone: no app name or time spent in an app is sent to us or to analytics. When you answer a Snap out notification, we keep what it offered (a task, your thoughts or a place to write), what you chose, and when.',
         '**Messages you send us.** If you email us, we keep the conversation so we can help.',
       ],
     },
@@ -57,6 +58,7 @@ const doc: LegalDoc = {
               ['Build and rebuild your plan with AI from your answers', 'Contract'],
               ['Use your photos to shape your plan', 'Your consent, which the app asks for before you add photos'],
               ['Send reminders and push notifications', 'Your consent, through your device’s notification permission'],
+              ['Notice a long scroll and offer something from your own list instead (Snap out, Android only)', 'Your consent: you turn it on and grant usage access, and you can turn either off at any time'],
               ['Send account emails (sign-up codes, password reset)', 'Contract'],
               ['Process and verify Aiora Plus purchases', 'Contract, and keeping billing records the law requires'],
               ['Understand how Aiora is used and how people find it, so we can fix and improve it', 'Our legitimate interest in a working product'],

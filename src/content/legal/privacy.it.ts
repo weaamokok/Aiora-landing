@@ -8,7 +8,7 @@ import type { LegalDoc } from './types';
 const doc: LegalDoc = {
   title: 'Informativa sulla privacy',
   description: 'Quali dati raccoglie Aiora, perché, con chi li condivide e come cancellarli.',
-  updated: '30 ottobre 2026',
+  updated: '4 dicembre 2026',
   summaryTitle: 'In breve',
   summary: [
     'Raccogliamo ciò che serve ad Aiora per pianificare le tue giornate: il tuo account, le tue risposte, il tuo programma, i tuoi pensieri e le tue liste e, se le aggiungi, le tue foto.',
@@ -39,6 +39,7 @@ const doc: LegalDoc = {
         '**Sessioni di accesso.** Per ogni dispositivo su cui hai effettuato l’accesso, l’indirizzo IP e i dati del dispositivo da cui è avvenuto, così possiamo proteggere il tuo account e disconnettere un dispositivo.',
         '**Dispositivo e utilizzo.** L’identificativo che ci serve per inviarti notifiche push, la piattaforma del tuo dispositivo, quanti programmi con l’IA hai generato questo mese e gli eventi di utilizzo dell’app (per esempio quali schermate vengono aperte e quali funzioni vengono usate). Gli eventi di utilizzo descrivono cosa hai fatto nell’app, non cosa hai scritto. Su Android, se hai installato Aiora da un link condiviso da qualcuno, registriamo anche la campagna e il codice di condivisione contenuti in quel link. Se l’app si blocca, invia un rapporto sull’arresto anomalo con il modello del dispositivo, il sistema operativo, la versione dell’app e la schermata in cui ti trovavi.',
         '**Posizione approssimativa, se lo consenti.** Usata solo per mostrare il meteo nella schermata Home. Viene inviata al nostro fornitore di dati meteo, e il servizio di localizzazione del tuo telefono può trasformarla nel nome di un luogo. Non la conserviamo.',
+        '**Sveglia! su Android, se la attivi.** Per accorgersi di quando scorri a lungo, Aiora controlla da quanto tempo sono aperte le app che hai scelto, tramite l’accesso ai dati di utilizzo di Android, che concedi nelle impostazioni del telefono. Questo resta sul tuo telefono: nessun nome di app né tempo trascorso al suo interno viene inviato a noi o agli strumenti di analisi. Quando rispondi a una notifica di Sveglia!, conserviamo cosa ti proponeva (un’attività, i tuoi pensieri o uno spazio per scrivere), cosa hai scelto e quando.',
         '**I messaggi che ci invii.** Se ci scrivi via email, conserviamo la conversazione per poterti aiutare.',
       ],
     },
@@ -54,6 +55,7 @@ const doc: LegalDoc = {
               ['Costruire e ricostruire il tuo programma con l’IA a partire dalle tue risposte', 'Contratto'],
               ['Usare le tue foto per modellare il tuo programma', 'Il tuo consenso, che l’app ti chiede prima che tu aggiunga le foto'],
               ['Inviare promemoria e notifiche push', 'Il tuo consenso, tramite il permesso per le notifiche del dispositivo'],
+              ['Accorgersi di quando scorri a lungo e proporti invece qualcosa dalla tua lista (Sveglia!, solo su Android)', 'Il tuo consenso: sei tu ad attivarla e a concedere l’accesso ai dati di utilizzo, e puoi disattivare l’uno o l’altro in qualsiasi momento'],
               ['Inviare email relative all’account (codici di registrazione, reimpostazione della password)', 'Contratto'],
               ['Elaborare e verificare gli acquisti di Aiora Plus', 'Contratto, e conservazione dei dati di fatturazione richiesta dalla legge'],
               ['Capire come viene usata Aiora e come le persone la trovano, per correggerla e migliorarla', 'Il nostro legittimo interesse ad avere un prodotto che funziona'],
