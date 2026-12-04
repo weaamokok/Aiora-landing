@@ -6,7 +6,7 @@ import type { LegalDoc } from './types';
 const doc: LegalDoc = {
   title: 'Política de privacidad',
   description: 'Qué recoge Aiora, por qué, con quién lo comparte y cómo borrarlo.',
-  updated: '30 de octubre de 2026',
+  updated: '4 de diciembre de 2026',
   summaryTitle: 'En pocas palabras',
   summary: [
     'Recogemos lo que Aiora necesita para planificar tus días: tu cuenta, tus respuestas, tu plan, tus pensamientos y tus listas y, si las añades, tus fotos.',
@@ -37,6 +37,7 @@ const doc: LegalDoc = {
         '**Sesiones iniciadas.** Para cada dispositivo en el que tienes la sesión iniciada, la dirección IP y los datos del dispositivo desde el que la iniciaste, para mantener tu cuenta segura y poder cerrar la sesión de un dispositivo.',
         '**Dispositivo y uso.** El identificador que necesitamos para enviarte notificaciones, la plataforma de tu dispositivo, cuántos planes has generado con IA este mes y eventos de uso de la app (por ejemplo, qué pantallas se abren y qué funciones se usan). Los eventos de uso describen lo que hiciste en la app, no lo que escribiste. En Android, si instalaste Aiora desde un enlace que alguien compartió, también registramos la campaña y el código de invitación de ese enlace. Si la app falla, envía un informe del fallo con el modelo de tu dispositivo, el sistema operativo, la versión de la app y la pantalla en la que estabas.',
         '**Ubicación aproximada, si la permites.** Solo se usa para mostrar el tiempo en tu pantalla de inicio. Se envía a nuestro proveedor del tiempo, y el servicio de ubicación de tu teléfono puede convertirla en el nombre de un lugar. No la guardamos.',
+        '**Despierta, en Android, si lo activas.** Para notar cuándo llevas mucho rato haciendo scroll, Aiora comprueba cuánto tiempo llevan abiertas las apps que elegiste, con el acceso a datos de uso de Android, que concedes en los ajustes del teléfono. Eso se queda en tu teléfono: ningún nombre de app ni tiempo pasado en ella se nos envía a nosotros ni a la analítica. Cuando respondes a una notificación de Despierta, guardamos lo que te ofreció (una tarea, tus pensamientos o un sitio para escribir), lo que elegiste y cuándo.',
         '**Los mensajes que nos envías.** Si nos escribes, guardamos la conversación para poder ayudarte.',
       ],
     },
@@ -52,6 +53,7 @@ const doc: LegalDoc = {
               ['Crear y rehacer tu plan con IA a partir de tus respuestas', 'Contrato'],
               ['Usar tus fotos para ajustar tu plan', 'Tu consentimiento, que la app te pide antes de que añadas fotos'],
               ['Enviar recordatorios y notificaciones', 'Tu consentimiento, mediante el permiso de notificaciones de tu dispositivo'],
+              ['Notar cuándo llevas mucho rato haciendo scroll y ofrecerte algo de tu propia lista (Despierta, solo en Android)', 'Tu consentimiento: tú lo activas y concedes el acceso a datos de uso, y puedes desactivar cualquiera de los dos cuando quieras'],
               ['Enviar correos de la cuenta (códigos de registro, cambio de contraseña)', 'Contrato'],
               ['Procesar y verificar las compras de Aiora Plus', 'Contrato, y conservar los registros de facturación que exige la ley'],
               ['Entender cómo se usa Aiora y cómo la descubre la gente, para arreglarla y mejorarla', 'Nuestro interés legítimo en un producto que funcione'],

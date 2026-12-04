@@ -6,7 +6,7 @@ import type { LegalDoc } from './types';
 const doc: LegalDoc = {
   title: 'Politique de confidentialité',
   description: 'Ce qu’Aiora collecte, pourquoi, avec qui c’est partagé, et comment le supprimer.',
-  updated: '30 octobre 2026',
+  updated: '4 décembre 2026',
   summaryTitle: 'En bref',
   summary: [
     'Nous collectons ce dont Aiora a besoin pour planifier tes journées : ton compte, tes réponses, ton plan, tes pensées et tes listes et, si tu en ajoutes, tes photos.',
@@ -37,6 +37,7 @@ const doc: LegalDoc = {
         '**Sessions de connexion.** Pour chaque appareil sur lequel tu es connecté·e, l’adresse IP et les informations de l’appareil depuis lequel tu t’es connecté·e, pour sécuriser ton compte et pouvoir déconnecter un appareil.',
         '**Appareil et utilisation.** L’identifiant nécessaire pour t’envoyer des notifications, la plateforme de ton appareil, le nombre de plans générés par IA ce mois-ci, et des événements d’utilisation de l’app (par exemple, les écrans ouverts et les fonctionnalités utilisées). Ces événements décrivent ce que tu as fait dans l’app, pas ce que tu as écrit. Sur Android, si tu as installé Aiora depuis un lien partagé par quelqu’un, nous enregistrons aussi la campagne et le code de partage de ce lien. Si l’app plante, elle envoie un rapport de plantage avec le modèle de ton appareil, le système d’exploitation, la version de l’app et l’écran où tu étais.',
         '**Position approximative, si tu l’autorises.** Utilisée uniquement pour afficher la météo sur ton écran d’accueil. Elle est envoyée à notre fournisseur météo, et le service de localisation de ton téléphone peut la convertir en nom de lieu. Nous ne la conservons pas.',
+        '**Le déclic, sur Android, si tu l’actives.** Pour repérer quand tu scrolles longtemps, Aiora regarde depuis combien de temps les applis que tu as choisies sont ouvertes, grâce à l’accès aux données d’utilisation d’Android, que tu accordes dans les réglages de ton téléphone. Ça reste sur ton téléphone : aucun nom d’appli ni temps passé dedans ne nous est envoyé, ni aux outils d’analyse. Quand tu réponds à une notification du Déclic, nous gardons ce qu’elle proposait (une tâche, tes pensées ou un endroit pour écrire), ce que tu as choisi, et quand.',
         '**Les messages que tu nous envoies.** Si tu nous écris, nous gardons l’échange pour pouvoir t’aider.',
       ],
     },
@@ -52,6 +53,7 @@ const doc: LegalDoc = {
               ['Construire et reconstruire ton plan avec l’IA à partir de tes réponses', 'Contrat'],
               ['Utiliser tes photos pour adapter ton plan', 'Ton consentement, que l’app demande avant que tu ajoutes des photos'],
               ['Envoyer des rappels et des notifications', 'Ton consentement, via l’autorisation de notifications de ton appareil'],
+              ['Repérer quand tu scrolles longtemps et te proposer plutôt quelque chose de ta propre liste (Le déclic, sur Android uniquement)', 'Ton consentement : tu l’actives et tu accordes l’accès aux données d’utilisation, et tu peux désactiver l’un ou l’autre à tout moment'],
               ['Envoyer les e-mails liés au compte (codes d’inscription, réinitialisation du mot de passe)', 'Contrat'],
               ['Traiter et vérifier les achats d’Aiora Plus', 'Contrat, et conservation des justificatifs de facturation exigés par la loi'],
               ['Comprendre comment Aiora est utilisé et comment les gens le découvrent, pour le corriger et l’améliorer', 'Notre intérêt légitime à proposer un produit qui fonctionne'],

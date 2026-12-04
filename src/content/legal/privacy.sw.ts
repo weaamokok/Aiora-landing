@@ -6,7 +6,7 @@ import type { LegalDoc } from './types';
 const doc: LegalDoc = {
   title: 'Sera ya faragha',
   description: 'Kile Aiora inachokusanya, kwa nini, inashirikiwa na nani, na jinsi ya kukifuta.',
-  updated: '30 Oktoba 2026',
+  updated: '4 Desemba 2026',
   summaryTitle: 'Kwa ufupi',
   summary: [
     'Tunakusanya kile Aiora inachohitaji kupanga siku zako: akaunti yako, majibu yako, mpango wako, mawazo na orodha zako, na, ukiziongeza, picha zako.',
@@ -37,6 +37,7 @@ const doc: LegalDoc = {
         '**Vipindi vya kuingia.** Kwa kila kifaa ambacho umeingia, anwani ya IP na taarifa za kifaa ulichoingilia, ili kulinda akaunti yako na kuweza kukitoa kifaa kwenye akaunti.',
         '**Kifaa na matumizi.** Kitambulisho tunachohitaji kukutumia arifa, aina ya mfumo wa kifaa chako, idadi ya mipango ya AI uliyotengeneza mwezi huu, na matukio ya matumizi ya programu (kwa mfano, skrini zinazofunguliwa na vipengele vinavyotumika). Matukio haya yanaeleza ulichofanya kwenye programu, si ulichoandika. Kwenye Android, ukisakinisha Aiora kupitia kiungo alichoshiriki mtu, tunarekodi pia kampeni na msimbo wa kushiriki uliokuwa kwenye kiungo hicho. Programu ikianguka, hutuma ripoti ya hitilafu yenye aina ya kifaa chako, mfumo wa uendeshaji, toleo la programu na skrini uliyokuwa.',
         '**Mahali ulipo kwa makadirio, ukiruhusu.** Hutumika tu kuonyesha hali ya hewa kwenye skrini yako ya mwanzo. Hutumwa kwa mtoa huduma wetu wa hali ya hewa, na huduma ya mahali ya simu yako inaweza kuligeuza kuwa jina la mahali. Hatulihifadhi.',
+        '**Amka, kwenye Android, ukiiwasha.** Ili kugundua unaposogeza skrini kwa muda mrefu, Aiora huangalia muda ambao programu ulizochagua zimekuwa wazi, kupitia ruhusa ya Android ya kufikia matumizi, unayoitoa kwenye mipangilio ya simu yako. Taarifa hiyo inabaki kwenye simu yako: hakuna jina la programu wala muda uliokaa ndani yake unaotumwa kwetu au kwa takwimu za matumizi. Unapojibu arifa ya Amka, tunahifadhi ilichopendekeza (kazi, mawazo yako au mahali pa kuandika), ulichochagua, na lini.',
         '**Ujumbe unaotutumia.** Ukituandikia, tunahifadhi mazungumzo ili tuweze kukusaidia.',
       ],
     },
@@ -52,6 +53,7 @@ const doc: LegalDoc = {
               ['Kutengeneza na kutengeneza upya mpango wako kwa AI kutokana na majibu yako', 'Mkataba'],
               ['Kutumia picha zako kuunda mpango wako', 'Ridhaa yako, ambayo programu huiomba kabla hujaongeza picha'],
               ['Kutuma vikumbusho na arifa', 'Ridhaa yako, kupitia ruhusa ya arifa kwenye kifaa chako'],
+              ['Kugundua unaposogeza skrini kwa muda mrefu na kukupendekezea kitu kutoka kwenye orodha yako mwenyewe badala yake (Amka, kwenye Android tu)', 'Ridhaa yako: wewe ndiye unayeiwasha na kutoa ruhusa ya kufikia matumizi, na unaweza kuzima chochote kati ya hivyo wakati wowote'],
               ['Kutuma barua pepe za akaunti (misimbo ya kujisajili, kubadilisha nenosiri)', 'Mkataba'],
               ['Kushughulikia na kuthibitisha manunuzi ya Aiora Plus', 'Mkataba, na kuhifadhi kumbukumbu za malipo zinazotakiwa kisheria'],
               ['Kuelewa jinsi Aiora inavyotumika na jinsi watu wanavyoipata, ili kuirekebisha na kuiboresha', 'Maslahi yetu halali katika bidhaa inayofanya kazi'],
