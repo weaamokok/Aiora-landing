@@ -8,7 +8,7 @@ import type { LegalDoc } from './types';
 const doc: LegalDoc = {
   title: 'Informativa sulla privacy',
   description: 'Quali dati raccoglie Aiora, perché, con chi li condivide e come cancellarli.',
-  updated: '4 dicembre 2026',
+  updated: '15 dicembre 2026',
   summaryTitle: 'In breve',
   summary: [
     'Raccogliamo ciò che serve ad Aiora per pianificare le tue giornate: il tuo account, le tue risposte, il tuo programma, i tuoi pensieri e le tue liste e, se le aggiungi, le tue foto.',
@@ -71,6 +71,7 @@ const doc: LegalDoc = {
       title: 'L’IA e il tuo programma',
       body: [
         'Quando Aiora costruisce un programma, il nostro server invia le tue risposte (genere, fascia d’età, lavoro, attività, allenamento, obiettivi e note) e la lingua dell’app a un modello di IA, che restituisce un programma.',
+        'Quando crei un nuovo programma al posto di quello che stavi usando, il server invia anche ciò che Aiora ha imparato da com’è andato: i nomi delle attività che hai eliminato, continuato a fare o spostato spesso, quante volte le hai fatte e il giorno in cui le hai spostate. Prima di rifare il programma, l’app ti mostra questo elenco, e ciò a cui togli la spunta non viene inviato.',
         'Lavoriamo con diversi fornitori di modelli di IA. Quale costruisce un certo programma dipende da ciò che serve e da quanto è carico ciascun fornitore in quel momento: se uno non è disponibile o è al limite, la richiesta passa al successivo. Se hai Aiora Plus e hai aggiunto delle foto, le foto vengono inviate una sola volta a un modello in grado di leggere le immagini, che ne scrive una breve descrizione. I tuoi programmi vengono poi costruiti a partire dalle tue risposte e da quella descrizione, quindi le foto non vengono inviate di nuovo a meno che tu non le cambi.',
         'Qualunque sia il fornitore, il modello di IA non riceve mai il tuo nome, il tuo indirizzo email, i tuoi pensieri, la lista della spesa o la cronologia delle sessioni di concentrazione. Ciò che il modello produce è un suggerimento: non è un consiglio medico, nutrizionale o sportivo, e puoi modificare qualsiasi parte del tuo programma.',
         'I suggerimenti su dove va un pensiero (attività, spesa, obiettivo o pensiero) vengono calcolati sul tuo dispositivo. Non coinvolgono l’IA né i nostri server.',

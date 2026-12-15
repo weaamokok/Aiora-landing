@@ -6,7 +6,7 @@ import type { LegalDoc } from './types';
 const doc: LegalDoc = {
   title: 'Sera ya faragha',
   description: 'Kile Aiora inachokusanya, kwa nini, inashirikiwa na nani, na jinsi ya kukifuta.',
-  updated: '4 Desemba 2026',
+  updated: '15 Desemba 2026',
   summaryTitle: 'Kwa ufupi',
   summary: [
     'Tunakusanya kile Aiora inachohitaji kupanga siku zako: akaunti yako, majibu yako, mpango wako, mawazo na orodha zako, na, ukiziongeza, picha zako.',
@@ -69,6 +69,7 @@ const doc: LegalDoc = {
       title: 'AI na mpango wako',
       body: [
         'Aiora inapotengeneza mpango, seva yetu hutuma majibu yako (jinsia, kundi la umri, kazi, shughuli, mazoezi, malengo na maelezo) na lugha ya programu kwa modeli ya AI, ambayo hurudisha ratiba.',
+        'Unapotengeneza mpango mpya kuchukua nafasi ya ule uliokuwa ukitumia, seva pia hutuma kile Aiora ilichojifunza kutokana na jinsi mpango huo ulivyoenda: majina ya kazi ulizofuta, ulizoendelea kufanya au ulizohamisha mara kwa mara, mara ngapi ulizifanya, na siku uliyozihamishia. Kabla ya kupanga upya, programu hukuonyesha orodha hii, na chochote unachoondolea alama hakitumwi.',
         'Tunafanya kazi na watoa huduma kadhaa wa modeli za AI. Yupi atatengeneza mpango fulani inategemea kile mpango unachohitaji na jinsi kila mtoa huduma alivyo na shughuli wakati huo: mmoja asipopatikana au akijaa, anayefuata hupokea ombi. Ukiwa na Aiora Plus na umeongeza picha, picha zako hutumwa mara moja kwa modeli inayoweza kusoma picha, ambayo huandika maelezo mafupi kuzihusu. Kisha mipango yako hutengenezwa kutokana na majibu yako na maelezo hayo, kwa hiyo picha zako hazitumwi tena isipokuwa uzibadilishe.',
         'Bila kujali mtoa huduma, modeli ya AI haipokei kamwe jina lako, barua pepe yako, mawazo yako, orodha yako ya ununuzi wala historia yako ya umakini. Matokeo ya modeli ni pendekezo tu: si ushauri wa kitabibu, wa lishe wala wa mazoezi, na unaweza kubadilisha sehemu yoyote ya mpango wako.',
         'Mapendekezo ya mahali wazo linapofaa (kazi, ununuzi, lengo au wazo) hukokotolewa kwenye kifaa chako, bila AI na bila kupitia seva zetu.',
