@@ -6,7 +6,7 @@ import type { LegalDoc } from './types';
 const doc: LegalDoc = {
   title: 'Gizlilik politikası',
   description: 'Aiora neleri topluyor, neden, kimlerle paylaşıyor ve nasıl silebilirsin.',
-  updated: '4 Aralık 2026',
+  updated: '15 Aralık 2026',
   summaryTitle: 'Kısaca',
   summary: [
     'Aiora’nın günlerini planlamak için ihtiyaç duyduklarını topluyoruz: hesabın, cevapların, planın, düşüncelerin ve listelerin, eklersen de fotoğrafların.',
@@ -69,6 +69,7 @@ const doc: LegalDoc = {
       title: 'Yapay zekâ ve planın',
       body: [
         'Aiora bir plan oluştururken sunucumuz cevaplarını (cinsiyet, yaş aralığı, iş, hareket düzeyi, antrenman, hedefler ve notlar) ve uygulama dilini bir yapay zekâ modeline gönderir; model de bir program döndürür.',
+        'Kullandığın planın yerine yeni bir plan oluşturduğunda sunucu, Aiora’nın o planın nasıl gittiğinden öğrendiklerini de gönderir: sildiğin, sürdürdüğün ya da sık taşıdığın görevlerin adlarını, onları kaç kez yaptığını ve taşıdığın günü. Yeniden planlamadan önce uygulama bu listeyi sana gösterir; işaretini kaldırdığın hiçbir şey gönderilmez.',
         'Birkaç yapay zekâ model sağlayıcısıyla çalışıyoruz. Bir planı hangisinin oluşturacağı, planın neye ihtiyaç duyduğuna ve o an her sağlayıcının ne kadar yoğun olduğuna bağlıdır: biri kullanılamıyorsa ya da kapasitesi doluysa isteği bir sonraki alır. Aiora Plus’ın varsa ve fotoğraf eklediysen, fotoğrafların görüntüleri okuyabilen bir modele bir kez gönderilir ve model onların kısa bir tarifini yazar. Planların bundan sonra cevaplarından ve bu tariften oluşturulur; fotoğrafların, sen değiştirmedikçe yeniden gönderilmez.',
         'Hangi sağlayıcı oluşturursa oluştursun, yapay zekâ modeli adını, e-posta adresini, düşüncelerini, alışveriş listeni ya da odak geçmişini asla almaz. Modelin çıktısı bir öneridir: tıbbi, beslenme ya da spor tavsiyesi değildir ve planının her parçasını değiştirebilirsin.',
         'Bir düşüncenin nereye ait olduğuna dair öneriler (görev, alışveriş, hedef ya da düşünce) cihazında hesaplanır; yapay zekâ ya da sunucularımız işin içinde değildir.',

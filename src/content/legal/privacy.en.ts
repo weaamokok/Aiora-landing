@@ -11,7 +11,7 @@ import type { LegalDoc } from './types';
 const doc: LegalDoc = {
   title: 'Privacy policy',
   description: 'What Aiora collects, why, who it’s shared with, and how to delete it.',
-  updated: '4 December 2026',
+  updated: '15 December 2026',
   summaryTitle: 'The short version',
   summary: [
     'We collect what Aiora needs to plan your days: your account, your answers, your plan, your thoughts and lists, and, if you add them, your photos.',
@@ -74,6 +74,7 @@ const doc: LegalDoc = {
       title: 'AI and your plan',
       body: [
         'When Aiora builds a plan, our server sends your answers (gender, age band, work, activity, training, goals and notes) and your app language to an AI model, which returns a schedule.',
+        'When you make a new plan to replace one you’ve been using, the server also sends what Aiora learned from how that plan went: the names of tasks you deleted, kept doing or kept moving, how often you did them, and the day you moved them to. Before re-planning, the app shows you this list, and anything you untick isn’t sent.',
         'We work with several AI model providers. Which one builds a given plan depends on what it needs and on how busy each provider is at that moment: if one is unavailable or at capacity, the next one takes the request. If you have Aiora Plus and have added photos, your photos go once to a model that can read images, which writes a short description of them. Your plans are then built from your answers and that description, so your photos aren’t sent again unless you change them.',
         'Whichever provider builds it, the AI model never receives your name, email address, thoughts, shopping list or focus history. The model’s output is a suggestion: it isn’t medical, nutritional or fitness advice, and you can change any part of your plan.',
         'The suggestions for where a thought belongs (task, shopping, goal or thought) are worked out on your device. That doesn’t involve AI or our servers.',

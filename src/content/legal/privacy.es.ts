@@ -6,7 +6,7 @@ import type { LegalDoc } from './types';
 const doc: LegalDoc = {
   title: 'Política de privacidad',
   description: 'Qué recoge Aiora, por qué, con quién lo comparte y cómo borrarlo.',
-  updated: '4 de diciembre de 2026',
+  updated: '15 de diciembre de 2026',
   summaryTitle: 'En pocas palabras',
   summary: [
     'Recogemos lo que Aiora necesita para planificar tus días: tu cuenta, tus respuestas, tu plan, tus pensamientos y tus listas y, si las añades, tus fotos.',
@@ -69,6 +69,7 @@ const doc: LegalDoc = {
       title: 'La IA y tu plan',
       body: [
         'Cuando Aiora crea un plan, nuestro servidor envía tus respuestas (género, franja de edad, trabajo, actividad, entrenamiento, objetivos y notas) y el idioma de la app a un modelo de IA, que devuelve un horario.',
+        'Cuando creas un plan nuevo para sustituir el que venías usando, el servidor también envía lo que Aiora aprendió de cómo fue ese plan: los nombres de las tareas que borraste, mantuviste o moviste a menudo, cuántas veces las hiciste y el día al que las moviste. Antes de volver a planificar, la app te muestra esta lista, y lo que desmarques no se envía.',
         'Trabajamos con varios proveedores de modelos de IA. Cuál crea cada plan depende de lo que el plan necesita y de lo ocupado que esté cada proveedor en ese momento: si uno no está disponible o está al límite, el siguiente atiende la petición. Si tienes Aiora Plus y has añadido fotos, tus fotos se envían una vez a un modelo capaz de leer imágenes, que escribe una breve descripción de ellas. Después tus planes se crean con tus respuestas y esa descripción, así que tus fotos no se vuelven a enviar salvo que las cambies.',
         'Sea cual sea el proveedor, el modelo de IA nunca recibe tu nombre, tu correo, tus pensamientos, tu lista de la compra ni tu historial de concentración. Lo que genera es una sugerencia: no es consejo médico, nutricional ni deportivo, y puedes cambiar cualquier parte de tu plan.',
         'Las sugerencias sobre dónde encaja un pensamiento (tarea, compra, objetivo o pensamiento) se calculan en tu dispositivo, sin IA y sin pasar por nuestros servidores.',

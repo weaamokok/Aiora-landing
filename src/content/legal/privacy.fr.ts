@@ -6,7 +6,7 @@ import type { LegalDoc } from './types';
 const doc: LegalDoc = {
   title: 'Politique de confidentialité',
   description: 'Ce qu’Aiora collecte, pourquoi, avec qui c’est partagé, et comment le supprimer.',
-  updated: '4 décembre 2026',
+  updated: '15 décembre 2026',
   summaryTitle: 'En bref',
   summary: [
     'Nous collectons ce dont Aiora a besoin pour planifier tes journées : ton compte, tes réponses, ton plan, tes pensées et tes listes et, si tu en ajoutes, tes photos.',
@@ -69,6 +69,7 @@ const doc: LegalDoc = {
       title: 'L’IA et ton plan',
       body: [
         'Quand Aiora construit un plan, notre serveur envoie tes réponses (genre, tranche d’âge, travail, activité, entraînement, objectifs et notes) et la langue de l’app à un modèle d’IA, qui renvoie un planning.',
+        'Quand tu crées un nouveau plan pour remplacer celui que tu utilisais, le serveur envoie aussi ce qu’Aiora a appris de la façon dont ce plan s’est passé : le nom des tâches que tu as supprimées, continuées ou souvent déplacées, combien de fois tu les as faites, et le jour où tu les as déplacées. Avant de refaire ton plan, l’app te montre cette liste, et ce que tu décoches n’est pas envoyé.',
         'Nous travaillons avec plusieurs fournisseurs de modèles d’IA. Celui qui construit un plan donné dépend de ce dont le plan a besoin et de la charge de chaque fournisseur à ce moment-là : si l’un est indisponible ou saturé, le suivant prend la demande. Si tu as Aiora Plus et as ajouté des photos, tes photos sont envoyées une fois à un modèle capable de lire les images, qui en rédige une courte description. Tes plans sont ensuite construits à partir de tes réponses et de cette description : tes photos ne sont pas renvoyées, sauf si tu les changes.',
         'Quel que soit le fournisseur, le modèle d’IA ne reçoit jamais ton nom, ton adresse e-mail, tes pensées, ta liste de courses ni ton historique de concentration. Ce que le modèle produit est une suggestion : ce n’est pas un avis médical, nutritionnel ou sportif, et tu peux modifier n’importe quelle partie de ton plan.',
         'Les suggestions sur la place d’une pensée (tâche, courses, objectif ou pensée) sont calculées sur ton appareil, sans IA et sans passer par nos serveurs.',
