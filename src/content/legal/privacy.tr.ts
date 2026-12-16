@@ -6,7 +6,7 @@ import type { LegalDoc } from './types';
 const doc: LegalDoc = {
   title: 'Gizlilik politikası',
   description: 'Aiora neleri topluyor, neden, kimlerle paylaşıyor ve nasıl silebilirsin.',
-  updated: '15 Aralık 2026',
+  updated: '16 Aralık 2026',
   summaryTitle: 'Kısaca',
   summary: [
     'Aiora’nın günlerini planlamak için ihtiyaç duyduklarını topluyoruz: hesabın, cevapların, planın, düşüncelerin ve listelerin, eklersen de fotoğrafların.',
@@ -37,7 +37,7 @@ const doc: LegalDoc = {
         '**Oturumlar.** Giriş yaptığın her cihaz için, hesabını güvende tutmak ve bir cihazın oturumunu kapatabilmek amacıyla, giriş yapılan IP adresi ve cihaz bilgileri.',
         '**Cihaz ve kullanım.** Sana bildirim göndermek için gereken kimlik, cihazının platformu, bu ay yapay zekâyla kaç plan oluşturduğun ve uygulama kullanım olayları (örneğin hangi ekranların açıldığı ve hangi özelliklerin kullanıldığı). Kullanım olayları uygulamada ne yaptığını anlatır, ne yazdığını değil. Android’de, Aiora’yı birinin paylaştığı bir bağlantıdan yüklediysen, o bağlantının taşıdığı kampanyayı ve paylaşım kodunu da kaydederiz. Uygulama çökerse cihaz modelini, işletim sistemini, uygulama sürümünü ve bulunduğun ekranı içeren bir çökme raporu gönderir.',
         '**İzin verirsen yaklaşık konumun.** Yalnızca ana ekranında hava durumunu göstermek için kullanılır. Hava durumu sağlayıcımıza gönderilir ve telefonunun kendi konum hizmeti onu bir yer adına çevirebilir. Biz saklamayız.',
-        '**Açarsan, Android’de Silkelen.** Uzun süre kaydırdığını fark etmek için Aiora, seçtiğin uygulamaların ne kadar süredir açık olduğuna Android’in kullanım erişimi izniyle bakar; bu izni telefonunun ayarlarından sen verirsin. Bu bilgi telefonunda kalır: hiçbir uygulama adı ya da uygulamada geçirilen süre bize veya analiz araçlarına gönderilmez. Bir Silkelen bildirimine yanıt verdiğinde, neyi önerdiğini (bir görev, düşüncelerin ya da yazacak bir yer), neyi seçtiğini ve ne zaman olduğunu saklarız.',
+        '**Açarsan, Silkelen.** Uzun süre kaydırdığını fark etmek için Aiora, seçtiğin uygulamaların ne kadar süredir açık olduğuna Android’in kullanım erişimi izniyle bakar; bu izni telefonunun ayarlarından sen verirsin. iPhone’da ise Apple’ın Ekran Süresi’ni kullanır: uygulamaları Apple’ın kendi listesinden seçersin ve Aiora bunların hangi uygulamalar olduğunu hiç öğrenmez, yalnızca belirlediğin sürenin dolduğunu bilir. Bu bilgi telefonunda kalır: hiçbir uygulama adı ya da uygulamada geçirilen süre bize veya analiz araçlarına gönderilmez. Bir Silkelen bildirimine yanıt verdiğinde, neyi önerdiğini (bir görev, düşüncelerin ya da yazacak bir yer), neyi seçtiğini ve ne zaman olduğunu saklarız.',
         '**Bize gönderdiğin mesajlar.** Bize yazarsan, sana yardım edebilmek için yazışmayı saklarız.',
       ],
     },
@@ -53,7 +53,7 @@ const doc: LegalDoc = {
               ['Cevaplarından yapay zekâyla planını oluşturmak ve yeniden oluşturmak', 'Sözleşme'],
               ['Planını şekillendirmek için fotoğraflarını kullanmak', 'Uygulamanın fotoğraf eklemeden önce istediği açık rızan'],
               ['Hatırlatıcı ve bildirim göndermek', 'Cihazının bildirim izniyle verdiğin rıza'],
-              ['Uzun süre kaydırdığını fark edip yerine kendi listenden bir şey önermek (Silkelen, yalnızca Android’de)', 'Rızan: özelliği sen açarsın ve kullanım erişimi iznini sen verirsin; ikisini de istediğin zaman kapatabilirsin'],
+              ['Uzun süre kaydırdığını fark edip yerine kendi listenden bir şey önermek (Silkelen)', 'Rızan: özelliği sen açarsın ve Android’de kullanım erişimi, iPhone’da Ekran Süresi iznini sen verirsin; ikisini de istediğin zaman kapatabilirsin'],
               ['Hesap e-postaları göndermek (kayıt kodları, parola sıfırlama)', 'Sözleşme'],
               ['Aiora Plus satın alımlarını işlemek ve doğrulamak', 'Sözleşme ve yasanın gerektirdiği fatura kayıtlarını saklamak'],
               ['Aiora’nın nasıl kullanıldığını ve insanların onu nasıl bulduğunu anlayıp düzeltmek ve geliştirmek', 'Çalışan bir ürüne yönelik meşru menfaatimiz'],
