@@ -14,9 +14,11 @@ const font = (path) => `data:font/woff2;base64,${readFileSync(`node_modules/${pa
 const faces = `
 @font-face{font-family:Lilita;src:url(${font('@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff2')});unicode-range:U+0000-00FF}
 @font-face{font-family:Lilita;src:url(${font('@fontsource/lilita-one/files/lilita-one-latin-ext-400-normal.woff2')});unicode-range:U+0100-024F,U+1E00-1EFF}
-@font-face{font-family:Lalezar;src:url(${font('@fontsource/lalezar/files/lalezar-arabic-400-normal.woff2')})}
-@font-face{font-family:Flex;font-weight:100 1000;src:url(${font('@fontsource-variable/roboto-flex/files/roboto-flex-latin-wght-normal.woff2')});unicode-range:U+0000-00FF}
-@font-face{font-family:Flex;font-weight:100 1000;src:url(${font('@fontsource-variable/roboto-flex/files/roboto-flex-latin-ext-wght-normal.woff2')});unicode-range:U+0100-024F}
+@font-face{font-family:Lalezar;src:url(${font('@fontsource/lalezar/files/lalezar-arabic-400-normal.woff2')});unicode-range:U+0600-06FF}
+@font-face{font-family:Lalezar;src:url(${font('@fontsource/lalezar/files/lalezar-latin-400-normal.woff2')});unicode-range:U+0000-00FF,U+0131,U+2019}
+@font-face{font-family:Lalezar;src:url(${font('@fontsource/lalezar/files/lalezar-latin-ext-400-normal.woff2')});unicode-range:U+0100-0130,U+0132-024F}
+@font-face{font-family:Flex;font-weight:100 1000;src:url(${font('@fontsource-variable/roboto-flex/files/roboto-flex-latin-wght-normal.woff2')});unicode-range:U+0000-00FF,U+0131}
+@font-face{font-family:Flex;font-weight:100 1000;src:url(${font('@fontsource-variable/roboto-flex/files/roboto-flex-latin-ext-wght-normal.woff2')});unicode-range:U+0100-0130,U+0132-024F}
 @font-face{font-family:Flex;font-weight:100 1000;src:url(${font('@fontsource-variable/roboto-flex/files/roboto-flex-cyrillic-wght-normal.woff2')});unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Cairo;font-weight:200 1000;src:url(${font('@fontsource-variable/cairo/files/cairo-arabic-wght-normal.woff2')})}
 `;
@@ -33,7 +35,7 @@ function card(locale) {
   const app = JSON.parse(readFileSync(`src/i18n/app/${locale}.json`, 'utf8'));
   const rtl = locale === 'ar';
   const display =
-    locale === 'ar' ? "font-family:Lalezar;line-height:1.35" : locale === 'ko' ? "font-family:'Black Han Sans';line-height:1.2;word-break:keep-all" : locale === 'ru' ? "font-family:Flex;font-weight:820;letter-spacing:-.02em;line-height:1.05" : "font-family:Lilita;letter-spacing:-.01em;line-height:1.03";
+    locale === 'ar' ? "font-family:Lalezar;line-height:1.35" : locale === 'tr' ? "font-family:Lalezar;line-height:1.1" : locale === 'ko' ? "font-family:'Black Han Sans';line-height:1.2;word-break:keep-all" : locale === 'ru' ? "font-family:Flex;font-weight:820;letter-spacing:-.02em;line-height:1.05" : "font-family:Lilita;letter-spacing:-.01em;line-height:1.03";
   const body = locale === 'ar' ? 'font-family:Cairo' : locale === 'ko' ? "font-family:Flex,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;word-break:keep-all" : 'font-family:Flex';
   const chips = [app.chipTask, app.chipShopping, app.chipWeeklyGoal, app.chipThought];
   return `<!doctype html><html lang="${locale}" dir="${rtl ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><style>${faces}${locale === 'ko' ? hangulFaces : ''}

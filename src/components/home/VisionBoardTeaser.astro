@@ -1,0 +1,160 @@
+---
+import { copy } from '../../i18n';
+import { localePath, type Locale } from '../../i18n/locales';
+import { sampleBoards } from '../../data/sample-boards';
+import { moods } from '../../scripts/vision-board/moods';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = copy(locale).t.visionBoard;
+---
+<section class="teaser" data-tone="light" aria-labelledby="teaser-title">
+  <div class="wrap grid">
+    <div class="copy">
+      <h2 id="teaser-title" class="display t-section">{c.teaser.heading}</h2>
+      <p class="t-lede">{c.teaser.lede}</p>
+      <a class="btn btn--lilac" href={localePath(locale, '/vision-board')} data-board-link="section">{c.teaser.cta}</a>
+      <p class="t-small free">{c.teaser.note}</p>
+    </div>
+    <div class="show" data-deck>
+      {/* The colours below are the real buttons; tapping a board is a shortcut to the same thing. */}
+      <div class="deck" aria-hidden="true">
+        {sampleBoards.map(({ mood }, i) => (
+          <button type="button" class="card" data-card={i} data-at={i} tabindex="-1">
+            <img src={`/boards/${mood}.webp`} alt="" width="600" height="1067" loading="lazy" decoding="async" />
+          </button>
+        ))}
+      </div>
+      <div class="dots" role="group" aria-label={c.mood}>
+        {sampleBoards.map(({ mood }, i) => (
+          <button
+            type="button"
+            class="dot"
+            data-card={i}
+            aria-label={c.moods[mood]}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            style={`background-image: linear-gradient(135deg, ${moods[mood].papers[1]} 50%, ${moods[mood].accent} 50%)`}
+          ></button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const deck = document.querySelector<HTMLElement>('[data-deck]')!;
+  const cards = [...deck.querySelectorAll<HTMLElement>('.card')];
+  const dots = [...deck.querySelectorAll<HTMLElement>('.dot')];
+  deck.addEventListener('click', (e) => {
+    const picked = (e.target as HTMLElement).closest<HTMLElement>('[data-card]');
+    if (!picked) return;
+    const front = Number(picked.dataset.card);
+    cards.forEach((card, i) => (card.dataset.at = String((i - front + cards.length) % cards.length)));
+    dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === front)));
+  });
+</script>
+
+<style>
+  .teaser {
+    padding-block: var(--s-7) var(--s-8);
+    background: var(--ground);
+    overflow: clip;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: var(--s-7);
+    align-items: center;
+  }
+
+  .copy {
+    display: grid;
+    justify-items: start;
+    gap: var(--s-4);
+  }
+
+  .copy .btn {
+    margin-top: var(--s-3);
+  }
+
+  .free {
+    color: var(--ink-2);
+  }
+
+  .show {
+    display: grid;
+    justify-items: center;
+    gap: var(--s-5);
+  }
+
+  .deck {
+    position: relative;
+    width: 290px;
+    aspect-ratio: 9 / 16;
+  }
+
+  /* Anything past the two sides waits behind the front board. */
+  .card {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding: 0;
+    border: 0;
+    border-radius: 22px;
+    overflow: hidden;
+    background: none;
+    box-shadow: 0 10px 34px rgb(28 43 47 / 0.24);
+    transform: scale(0.86);
+    transition: transform var(--dur-slow) var(--ease-settle);
+  }
+
+  .card img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .card[data-at='0'] {
+    z-index: 3;
+    transform: none;
+  }
+
+  .card[data-at='1'] {
+    z-index: 2;
+    transform: translateX(47%) rotate(7deg) scale(0.88);
+  }
+
+  .card[data-at='3'] {
+    z-index: 2;
+    transform: translateX(-47%) rotate(-7deg) scale(0.88);
+  }
+
+  .dots {
+    display: flex;
+    gap: 12px;
+  }
+
+  .dot {
+    width: 44px;
+    height: 44px;
+    border: 4px solid var(--ground);
+    border-radius: 50%;
+    background-origin: border-box;
+  }
+
+  .dot[aria-pressed='true'] {
+    box-shadow: 0 0 0 3px var(--lilac-deep);
+  }
+
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .deck {
+      width: 210px;
+    }
+  }
+</style>

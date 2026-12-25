@@ -3,7 +3,8 @@ import Phone from '../Phone.astro';
 import Icon from '../Icon.astro';
 import StoreBadges from '../StoreBadges.astro';
 import { copy } from '../../i18n';
-import type { Locale } from '../../i18n/locales';
+import { localePath, type Locale } from '../../i18n/locales';
+import { sampleBoards } from '../../data/sample-boards';
 
 interface Props {
   locale: Locale;
@@ -28,6 +29,12 @@ const saved = {
 <section class="hero" data-tone="light" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-copy">
+      <a class="board-link" href={localePath(locale, '/vision-board')} data-board-link="hero">
+        <span class="board-minis" aria-hidden="true">
+          {sampleBoards.slice(0, 3).map(({ mood }) => <img src={`/boards/${mood}-mini.webp`} alt="" width="22" height="34" />)}
+        </span>
+        {t.visionBoard.heading}
+      </a>
       <h1 id="hero-title" class="display t-hero hero-title">{app.promise}</h1>
       <p class="t-lede hero-lede">{app.headline}</p>
 
@@ -171,6 +178,48 @@ const saved = {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     align-items: center;
     gap: var(--s-7);
+  }
+
+  .board-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    margin-bottom: 20px;
+    padding: 7px 14px;
+    padding-inline-end: 20px;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: var(--shadow-raised);
+    font-weight: 600;
+    line-height: 1.25;
+    text-wrap: balance;
+    text-decoration: none;
+  }
+
+  .board-minis {
+    display: flex;
+    flex: none;
+  }
+
+  .board-minis img {
+    width: 22px;
+    height: 34px;
+    object-fit: cover;
+    border-radius: 5px;
+    box-shadow: 0 0 0 2px #fff;
+  }
+
+  .board-minis img + img {
+    margin-inline-start: -8px;
+  }
+
+  .board-minis img:first-child {
+    rotate: -7deg;
+  }
+
+  .board-minis img:last-child {
+    rotate: 7deg;
   }
 
   .hero-title {

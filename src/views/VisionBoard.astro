@@ -1,0 +1,580 @@
+---
+import '@fontsource/abril-fatface';
+import '@fontsource/caveat';
+import '@fontsource/special-elite';
+import '@fontsource/amiri';
+import '@fontsource/aref-ruqaa';
+import '@fontsource/yeseva-one/cyrillic.css';
+import '@fontsource/yeseva-one/cyrillic-ext.css';
+import '@fontsource/pt-mono/cyrillic.css';
+import '@fontsource/pt-mono/cyrillic-ext.css';
+import '@fontsource/dela-gothic-one/latin.css';
+import '@fontsource/dela-gothic-one/latin-ext.css';
+import '@fontsource/dela-gothic-one/cyrillic.css';
+
+import Base from '../layouts/Base.astro';
+import StoreBadges from '../components/StoreBadges.astro';
+import { copy } from '../i18n';
+import { localePath, type Locale } from '../i18n/locales';
+import { layouts } from '../scripts/vision-board/layouts';
+import { moods } from '../scripts/vision-board/moods';
+import { sizes } from '../scripts/vision-board/sizes';
+import { titles } from '../scripts/vision-board/titles';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const { t } = copy(locale);
+const c = t.visionBoard;
+const keys = <T extends object>(o: T) => Object.keys(o) as (keyof T & string)[];
+const rgb = (v: number[]) => `rgb(${v.join(' ')})`;
+const route = '/vision-board';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: c.heading,
+    url: new URL(localePath(locale, route), Astro.site).href,
+    description: c.description,
+    applicationCategory: 'DesignApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<Base locale={locale} route={route} title={c.title} description={c.description} ogImage={`/og/vision-board-${locale}.png`} jsonLd={jsonLd}>
+  <section class="wrap vb">
+    <header class="intro">
+      <h1 class="display t-title">{c.heading}</h1>
+      <p class="t-lede">{c.lede}</p>
+    </header>
+    <noscript><p class="note">{c.noScript}</p></noscript>
+
+    <form class="studio" data-studio data-copy={JSON.stringify(c)}>
+      <div class="stage" data-stage>
+        <div class="frame" data-frame>
+          <canvas data-canvas tabindex="-1" role="img" aria-label={c.canvas}></canvas>
+        </div>
+        <p class="note" data-note>{c.exampleNote}</p>
+
+        <div class="actions" data-actions>
+          <label class="btn btn--lilac add">
+            {c.add}
+            <input class="visually-hidden" type="file" accept="image/*" multiple data-files />
+          </label>
+          <button class="btn btn--quiet" type="button" data-shuffle>{c.shuffle}</button>
+          <button class="btn" type="button" data-save>{c.save}</button>
+        </div>
+
+        <div class="selected" data-selected role="group" aria-label={c.selected.label} hidden>
+          <label class="zoom">{c.selected.zoom}<input type="range" min="1" max="3" step="0.01" value="1" data-zoom /></label>
+          <button class="chip" type="button" aria-pressed="false" data-bigger>{c.selected.bigger}</button>
+          <button class="chip" type="button" aria-pressed="false" data-swap>{c.selected.swap}</button>
+          <button class="chip" type="button" data-remove>{c.selected.remove}</button>
+          <button class="chip chip--ink" type="button" data-done>{c.selected.done}</button>
+        </div>
+        <p class="status" role="status" data-status></p>
+      </div>
+
+      <div class="controls">
+        <div class="thumbs" data-thumbs hidden></div>
+
+        <fieldset>
+          <legend>{c.mood}</legend>
+          <div class="row">
+            {keys(moods).map((id, i) => (
+              <label class="swatch">
+                <input type="radio" name="mood" value={id} checked={i === 0} />
+                <span class="dot" style={id === 'original' ? 'background: conic-gradient(#e58d72, #ffcf8e, #93a673, #5b8fc0, #8a63b8, #e58d72)' : `background: linear-gradient(135deg, ${moods[id].papers[1]} 50%, ${moods[id].accent} 50%)`}></span>
+                {c.moods[id]}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>{c.size}</legend>
+          <div class="row">
+            {keys(sizes).map((id, i) => (
+              <label class="chip">
+                <input class="visually-hidden" type="radio" name="size" value={id} checked={i === 0} />
+                <span class="shape" style={`aspect-ratio: ${sizes[id].width} / ${sizes[id].height}`}></span>
+                {c.sizes[id]}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>{c.layout}</legend>
+          <div class="row">
+            {keys(layouts).map((id, i) => (
+              <label class="chip">
+                <input class="visually-hidden" type="radio" name="layout" value={id} checked={i === 0} />
+                {c.layouts[id]}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>{c.titleLabel}</legend>
+          <input class="text" type="text" name="title" maxlength="40" value={c.titleDefault} aria-label={c.titleLabel} autocomplete="off" />
+          <div class="row" role="group" aria-label={c.titleStyle}>
+            {keys(titles).map((id, i) => (
+              <label class="chip">
+                <input class="visually-hidden" type="radio" name="titleStyle" value={id} checked={i === 0} />
+                {c.titles[id]}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>{c.words}</legend>
+          <p class="hint">{c.wordsHint}</p>
+          <div class="row" data-phrases>
+            {c.phrases.map((phrase, i) => (
+              <label class="chip">
+                <input class="visually-hidden" type="checkbox" name="phrase" value={phrase} checked={i < 7} />
+                <span>{phrase.split('\n').map((line) => (line.startsWith('~') ? <s>{line.slice(1, -1)} </s> : line))}</span>
+              </label>
+            ))}
+          </div>
+          <div class="own">
+            <input class="text" type="text" maxlength="60" placeholder={c.ownWords} aria-label={c.ownWords} data-own autocomplete="off" />
+            <button class="btn btn--quiet" type="button" data-own-add>{c.addWords}</button>
+          </div>
+        </fieldset>
+
+        <p class="hint">{c.privacy}</p>
+      </div>
+    </form>
+
+    <section class="faq">
+      <h2 class="display t-title">{c.faqHeading}</h2>
+      <dl>
+        {c.faq.map((f) => (
+          <div>
+            <dt>{f.q}</dt>
+            <dd>{f.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </section>
+
+  <dialog class="vb-done" data-dialog aria-labelledby="vb-done-title">
+    <div class="done">
+      <img alt={c.done.alt} data-result />
+      <div class="done-copy">
+        <h2 class="display t-title" id="vb-done-title">{c.done.heading}</h2>
+        <div class="row">
+          <button class="btn btn--lilac" type="button" data-share hidden>{c.done.share}</button>
+          <a class="btn btn--lilac" data-download>{c.done.download}</a>
+          <button class="btn btn--quiet" type="button" data-close>{c.done.close}</button>
+        </div>
+        <p class="hint" data-wallpaper>{c.done.wallpaper}</p>
+        <div class="next">
+          <h3>{c.done.nextHeading}</h3>
+          <p>{c.done.next}</p>
+          <StoreBadges locale={locale} />
+        </div>
+      </div>
+    </div>
+  </dialog>
+</Base>
+
+<script>
+  import '../scripts/vision-board/studio';
+</script>
+
+<style>
+  .vb {
+    padding-block: 100px var(--s-8);
+  }
+
+  .intro {
+    display: grid;
+    gap: var(--s-2);
+    margin-bottom: var(--s-5);
+  }
+
+  .intro .t-lede {
+    max-width: none;
+  }
+
+  .studio {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: var(--s-7);
+    align-items: start;
+  }
+
+  .stage {
+    position: sticky;
+    top: 92px;
+    display: grid;
+    justify-items: center;
+    gap: var(--s-3);
+    padding: var(--s-4);
+    border-radius: var(--r-lg);
+    background: var(--ground);
+  }
+
+  /* The canvas is sized in script, to fit both the column and the window. */
+  .frame {
+    width: 100%;
+    height: min(56svh, 680px);
+    display: grid;
+    place-items: center;
+  }
+
+  canvas {
+    border-radius: var(--r-sm);
+    box-shadow: var(--shadow-modal);
+    cursor: pointer;
+  }
+
+  .stage[data-editing] canvas {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .stage[data-dropping] {
+    outline: 3px dashed var(--lilac-deep);
+    outline-offset: -10px;
+  }
+
+  .note,
+  .hint,
+  .status {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+
+  .note,
+  .status {
+    text-align: center;
+  }
+
+  .status:empty {
+    display: none;
+  }
+
+  .actions,
+  .selected,
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2);
+  }
+
+  .actions,
+  .selected {
+    justify-content: center;
+  }
+
+  .btn--quiet {
+    --btn-bg: #fff;
+    --btn-fg: var(--ink);
+  }
+
+  .btn--quiet:hover {
+    --btn-bg: var(--surface-raised);
+  }
+
+  .add {
+    cursor: pointer;
+  }
+
+  .add:focus-within,
+  .chip:has(:focus-visible),
+  .swatch:has(:focus-visible) {
+    outline: 3px solid var(--lilac-deep);
+    outline-offset: 3px;
+  }
+
+  .controls {
+    display: grid;
+    gap: var(--s-6);
+  }
+
+  fieldset {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    display: grid;
+    gap: var(--s-3);
+  }
+
+  legend {
+    padding: 0;
+    margin-bottom: var(--s-3);
+    font-weight: 650;
+  }
+
+  fieldset .hint {
+    margin-top: calc(var(--s-2) * -1);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 44px;
+    padding: 0 var(--s-4);
+    border: 0;
+    border-radius: var(--r-pill);
+    background: #fff;
+    font-size: 0.95rem;
+    font-weight: 560;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .chip:has(input:checked),
+  .chip[aria-pressed='true'] {
+    background: var(--lilac-deep);
+    color: #fff;
+  }
+
+  .chip--ink {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .shape {
+    height: 18px;
+    border: 1.7px solid currentColor;
+    border-radius: 3px;
+  }
+
+  .swatch {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    min-width: 64px;
+    border-radius: var(--r-sm);
+    font-size: var(--step--1);
+    cursor: pointer;
+  }
+
+  .swatch input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .dot {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+  }
+
+  .swatch:has(:checked) .dot {
+    box-shadow:
+      0 0 0 3px var(--surface),
+      0 0 0 6px var(--lilac-deep);
+  }
+
+  .text {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 var(--s-4);
+    border: 0;
+    border-radius: var(--r-sm);
+    background: #fff;
+    box-shadow: inset 0 0 0 1px rgb(28 43 47 / 0.16);
+  }
+
+  .text::placeholder {
+    color: var(--ink-2);
+  }
+
+  .own {
+    display: flex;
+    gap: var(--s-2);
+  }
+
+  .zoom {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-size: 0.95rem;
+    font-weight: 560;
+  }
+
+  .zoom input {
+    width: 120px;
+    min-height: 44px;
+  }
+
+  input[type='range'] {
+    accent-color: var(--lilac-deep);
+  }
+
+  .thumbs {
+    display: flex;
+    gap: var(--s-2);
+    padding: 6px;
+    margin: -6px;
+    overflow-x: auto;
+  }
+
+  .thumbs :global(button) {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-sm);
+    overflow: hidden;
+  }
+
+  .thumbs :global(canvas) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .thumbs :global(button[aria-pressed='true']) {
+    box-shadow:
+      0 0 0 2px var(--surface),
+      0 0 0 5px var(--lilac-deep);
+  }
+
+  .faq {
+    margin-top: var(--s-8);
+    display: grid;
+    gap: var(--s-5);
+  }
+
+  .faq dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: var(--s-5) var(--s-7);
+  }
+
+  .faq dt {
+    font-weight: 650;
+    margin-bottom: var(--s-1);
+  }
+
+  .faq dd {
+    color: var(--ink-2);
+  }
+
+  .vb-done {
+    width: min(920px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: var(--s-6);
+    border: 0;
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-modal);
+  }
+
+  .vb-done::backdrop {
+    background: rgb(18 20 23 / 0.6);
+  }
+
+  .done {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: var(--s-6);
+    align-items: center;
+  }
+
+  .done img {
+    max-height: 66dvh;
+    margin-inline: auto;
+    border-radius: var(--r-sm);
+    box-shadow: var(--shadow-floating);
+  }
+
+  .done-copy,
+  .next {
+    display: grid;
+    gap: var(--s-4);
+  }
+
+  .next {
+    padding-top: var(--s-4);
+    border-top: 1px solid rgb(28 43 47 / 0.12);
+  }
+
+  .next h3 {
+    font-size: var(--step-1);
+  }
+
+  @media (max-width: 860px) {
+    .vb {
+      padding-top: 92px;
+    }
+
+    .intro {
+      margin-bottom: var(--s-4);
+    }
+
+    .studio {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-5);
+    }
+
+    /* Stays in view while you scroll the choices, so each one shows at once. */
+    .stage {
+      top: 0;
+      z-index: var(--z-raised);
+      margin-inline: calc(var(--gutter) * -1);
+      padding: var(--s-3);
+      border-radius: 0 0 var(--r-lg) var(--r-lg);
+    }
+
+    .frame {
+      height: 40svh;
+    }
+
+    /* The board and its controls need the whole screen here. */
+    :global(body:has(.vb) .topbar) {
+      position: absolute;
+    }
+
+    :global(body:has(.vb) .dock) {
+      display: none;
+    }
+
+    .actions {
+      gap: 6px;
+    }
+
+    .actions .btn {
+      min-height: 44px;
+      padding-inline: 12px;
+      font-size: 0.875rem;
+    }
+
+    .done {
+      grid-template-columns: 1fr;
+    }
+
+    .done img {
+      max-height: 34dvh;
+    }
+
+    .vb-done {
+      padding: var(--s-5);
+    }
+  }
+</style>

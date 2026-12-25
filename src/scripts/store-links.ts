@@ -32,6 +32,7 @@ pageview();
 function placement(el: Element): string {
   if (el.closest('.dock, .topbar')) return 'nav';
   if (el.closest('.hero')) return 'hero';
+  if (el.closest('.vb-done')) return 'vision_board';
   if (el.closest('.night')) return 'closing';
   if (el.closest('.auth')) return 'sign-in';
   if (el.closest('footer')) return 'footer';
@@ -46,6 +47,7 @@ addEventListener('click', (e) => {
     track('store_click', { store, placement: placement(link), device: platform });
     return;
   }
+  if (link.dataset.boardLink) track('vision_board_opened', { placement: link.dataset.boardLink });
   const lang = link.closest('#lang-menu, .langs-list, .footer-langs');
   if (lang && link.hreflang) track('language_switched', { to: link.hreflang });
 });
