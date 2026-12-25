@@ -108,6 +108,14 @@
   --body-leading: 1.75;
 }
 
+/* Lilita One has no ş, ğ or İ, so they'd come from another font in the middle of
+   a word. Lalezar has them all, and Latin letters just as heavy. */
+:root:lang(tr) {
+  --font-display: 'Lalezar', 'Roboto Flex Variable', system-ui, sans-serif;
+  --display-tracking: 0;
+  --display-leading: 1.12;
+}
+
 /* Lilita One has no Cyrillic. Rather than let every Russian headline fall back
    glyph-by-glyph to a thin system face, Russian sets display in Roboto Flex at
    a heavy, slightly condensed cut that sits next to Lilita's weight. */
