@@ -4,7 +4,7 @@ import { legalLocales } from '../content/legal';
 import { locales, localeMeta, localePath, type Locale } from '../i18n/locales';
 
 // Indexable routes only — sign-in, welcome, account and /get stay out.
-const routes = ['/', '/plus', '/faq', '/support', '/delete-account', '/privacy', '/terms'];
+const routes = ['/', '/vision-board', '/plus', '/faq', '/support', '/delete-account', '/privacy', '/terms'];
 
 // Untranslated legal pages are noindex, so they stay out too.
 const localesOf = (route: string): readonly Locale[] =>
@@ -12,6 +12,7 @@ const localesOf = (route: string): readonly Locale[] =>
 
 const views: Record<string, string[]> = {
   '/': ['src/views/Home.astro', 'src/components/home'],
+  '/vision-board': ['src/views/VisionBoard.astro', 'src/scripts/vision-board'],
   '/plus': ['src/views/Plus.astro'],
   '/faq': ['src/views/FaqPage.astro'],
   '/support': ['src/views/Support.astro'],
