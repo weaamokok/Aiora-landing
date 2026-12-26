@@ -115,7 +115,8 @@ export default {
   footer: { tagline: 'Todo lo que tienes en la cabeza, en un sitio donde pasará.', product: 'Producto', help: 'Ayuda', legal: 'Legal', support: 'Soporte', deleteAccount: 'Borrar tu cuenta', privacy: 'Política de privacidad', terms: 'Términos del servicio', account: 'Gestionar suscripción web', rights: '© {year} Aiora' },
   faqPage: {
     title: 'Preguntas y respuestas',
-    description: 'Cómo funciona Aiora, qué es gratis, qué añade Plus y qué pasa con tus datos.',
+    metaTitle: 'Preguntas sobre Aiora: vacía tu mente y planifica tu día',
+    description: 'Qué es Aiora, cómo funciona para vaciar la mente y planificar el día, qué es gratis, qué añade Plus y qué pasa con tus datos.',
     lede: 'Todo lo que la gente pregunta antes de descargar, y algunas cosas que pregunta después.',
     stillTitle: '¿Te queda alguna duda?',
     stillBody: 'Escríbenos. Una persona lee cada mensaje.',
@@ -161,7 +162,8 @@ export default {
   },
   support: {
     title: 'Soporte',
-    description: 'Ayuda con Aiora: compras, sincronización, notificaciones y tu cuenta.',
+    metaTitle: 'Soporte de Aiora: sincronización, avisos y acceso',
+    description: 'Soluciones rápidas para la app Aiora: un plan sin sincronizar, recordatorios que no llegan, problemas de acceso o Plus que no aparece. Te responde una persona.',
     lede: 'Casi todo tiene un arreglo rápido. Si lo tuyo no, escríbenos y te responderá una persona.',
     emailTitle: 'Escríbenos',
     emailBody: 'Cuéntanos qué pasó, qué esperabas y qué móvil usas. Las capturas de pantalla ayudan.',
@@ -198,7 +200,8 @@ export default {
   },
   plusPage: {
     title: 'Aiora Plus',
-    description: 'Regeneraciones ilimitadas del plan, planes adaptados a tus fotos, todos los compañeros de enfoque y niveles de estiramiento, y metas semanales sin límite.',
+    metaTitle: 'Aiora Plus: qué es gratis y qué añade Plus',
+    description: 'Soltar pensamientos, las tareas, el calendario y tu primer plan con IA son gratis. Plus añade regeneraciones ilimitadas y planes adaptados a tus fotos.',
     compareTitle: 'Gratis y Plus, lado a lado',
     free: 'Gratis',
     plus: 'Plus',

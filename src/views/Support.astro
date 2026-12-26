@@ -12,7 +12,7 @@ const { t } = copy(locale);
 const s = t.support;
 const icons = ['sparkle', 'wifi-off', 'bell', 'lock'] as const;
 ---
-<Base locale={locale} route="/support" title={`${s.title} · Aiora`} description={s.description}>
+<Base locale={locale} route="/support" title={s.metaTitle} description={s.description}>
   <div class="page wrap">
     <header>
       <h1 class="display t-section">{s.title}</h1>

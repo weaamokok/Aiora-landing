@@ -115,7 +115,8 @@ export default {
   footer: { tagline: 'Tout ce que tu as en tête, quelque part où ça arrivera.', product: 'Produit', help: 'Aide', legal: 'Mentions légales', support: 'Assistance', deleteAccount: 'Supprimer ton compte', privacy: 'Politique de confidentialité', terms: 'Conditions d’utilisation', account: 'Gérer l’abonnement web', rights: '© {year} Aiora' },
   faqPage: {
     title: 'Tes questions, nos réponses',
-    description: 'Comment fonctionne Aiora, ce qui est gratuit, ce qu’apporte Plus et ce que deviennent tes données.',
+    metaTitle: 'FAQ Aiora : l’appli pour vider ta tête et planifier',
+    description: 'Ce qu’est Aiora, comment marchent le vide-tête et le plan du jour, ce qui est gratuit, ce qu’ajoute Plus et ce que deviennent tes données.',
     lede: 'Tout ce qu’on nous demande avant de télécharger, et quelques questions d’après.',
     stillTitle: 'Une autre question ?',
     stillBody: 'Écris-nous. Une vraie personne lit chaque message.',
@@ -161,7 +162,8 @@ export default {
   },
   support: {
     title: 'Assistance',
-    description: 'De l’aide pour Aiora : achats, synchronisation, notifications et compte.',
+    metaTitle: 'Assistance Aiora : synchro, rappels et connexion',
+    description: 'Solutions rapides pour l’appli Aiora : plan non synchronisé, rappels absents, souci de connexion ou Plus invisible. Toujours bloqué ? On te répond.',
     lede: 'La plupart des soucis se règlent vite. Si ce n’est pas le cas du tien, écris-nous : une vraie personne te répondra.',
     emailTitle: 'Écris-nous',
     emailBody: 'Dis-nous ce qui s’est passé, ce que tu attendais, et quel téléphone tu utilises. Les captures d’écran aident.',
@@ -198,7 +200,8 @@ export default {
   },
   plusPage: {
     title: 'Aiora Plus',
-    description: 'Régénérations de plan illimitées, plans adaptés à tes photos, tous les compagnons de focus et niveaux d’étirement, objectifs hebdomadaires sans limite.',
+    metaTitle: 'Aiora Plus : gratuit ou Plus, ce qui change',
+    description: 'Le vide-tête, les tâches, le calendrier et ton premier plan IA sont gratuits. Plus ajoute des régénérations illimitées et des plans adaptés à tes photos.',
     compareTitle: 'Gratuit et Plus, côte à côte',
     free: 'Gratuit',
     plus: 'Plus',

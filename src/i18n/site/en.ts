@@ -206,7 +206,8 @@ export const en = {
 
   faqPage: {
     title: 'Questions, answered',
-    description: 'How Aiora works, what’s free, what Plus adds, and what happens to your data.',
+    metaTitle: 'Aiora FAQ: How the Brain Dump & Daily Planner Works',
+    description: 'What Aiora is, how the brain dump and daily plan work, what’s free, what Plus adds, and what happens to your data. Short, plain answers.',
     lede: 'Everything people ask before they download, and a few things they ask after.',
     stillTitle: 'Still wondering about something?',
     stillBody: 'Write to us. A person reads every message.',
@@ -253,7 +254,8 @@ export const en = {
 
   support: {
     title: 'Support',
-    description: 'Get help with Aiora: purchases, sync, notifications and your account.',
+    metaTitle: 'Aiora Support: Help with Sync, Reminders & Sign-In',
+    description: 'Quick fixes for the Aiora app: a plan that didn’t sync, reminders that don’t arrive, sign-in trouble or Plus not showing. Still stuck? A person will reply.',
     lede: 'Most things have a quick fix. If yours doesn’t, write to us and a person will reply.',
     emailTitle: 'Email us',
     emailBody: 'Tell us what happened, what you expected, and which phone you’re using. Screenshots help.',
@@ -292,7 +294,8 @@ export const en = {
 
   plusPage: {
     title: 'Aiora Plus',
-    description: 'Unlimited plan regenerations, plans shaped by your photos, every focus buddy and stretch level, and uncapped weekly goals.',
+    metaTitle: 'Aiora Plus: Free vs Plus in the Daily Planner App',
+    description: 'The brain dump, tasks, calendar and your first AI plan are free. Plus adds unlimited plan regenerations, plans shaped by your photos and every focus buddy.',
     compareTitle: 'Free and Plus, side by side',
     free: 'Free',
     plus: 'Plus',

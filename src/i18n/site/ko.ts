@@ -117,7 +117,8 @@ export default {
   footer: { tagline: '머릿속의 모든 것을, 실제로 이뤄질 곳에.', product: '제품', help: '도움말', legal: '법적 고지', support: '고객 지원', deleteAccount: '계정 삭제', privacy: '개인정보 처리방침', terms: '서비스 이용약관', account: '웹 구독 관리', rights: '© {year} Aiora' },
   faqPage: {
     title: '자주 묻는 질문',
-    description: 'Aiora의 작동 방식, 무료로 쓸 수 있는 것, Plus로 더해지는 것, 그리고 데이터가 어떻게 처리되는지 알려 드려요.',
+    metaTitle: 'Aiora 자주 묻는 질문: 생각 비우기와 하루 계획 앱',
+    description: 'Aiora가 어떤 앱인지, 생각 비우기와 하루 계획이 어떻게 작동하는지, 무료 기능과 Plus의 차이, 데이터 처리 방식을 짧고 쉽게 알려 드려요.',
     lede: '다운로드하기 전에 많이 묻는 질문과, 다운로드한 뒤에 묻는 몇 가지 질문이에요.',
     stillTitle: '아직 궁금한 게 있나요?',
     stillBody: '메일을 보내 주세요. 모든 메시지를 사람이 직접 읽어요.',
@@ -163,7 +164,8 @@ export default {
   },
   support: {
     title: '고객 지원',
-    description: 'Aiora 도움말: 구매, 동기화, 알림, 계정.',
+    metaTitle: 'Aiora 고객 지원: 동기화, 알림, 로그인 도움말',
+    description: '계획이 동기화되지 않거나 알림이 오지 않을 때, 로그인이 안 되거나 Plus가 보이지 않을 때의 빠른 해결 방법이에요. 메일을 보내면 사람이 직접 답장해 드려요.',
     lede: '대부분은 금방 해결돼요. 해결되지 않으면 메일을 보내 주세요. 사람이 직접 답장해 드려요.',
     emailTitle: '메일 보내기',
     emailBody: '어떤 일이 있었는지, 원래 어떻게 될 거라 생각했는지, 어떤 휴대폰을 쓰는지 알려 주세요. 스크린샷이 있으면 큰 도움이 돼요.',
@@ -200,7 +202,8 @@ export default {
   },
   plusPage: {
     title: 'Aiora Plus',
-    description: '계획 무제한 다시 만들기, 사진에 맞춘 계획, 모든 집중 친구와 스트레칭 단계, 그리고 제한 없는 주간 목표.',
+    metaTitle: 'Aiora Plus: 무료 기능과 Plus 기능 비교',
+    description: '생각 비우기, 할 일, 캘린더, 첫 AI 계획은 무료예요. Plus에서는 계획을 무제한으로 다시 만들고, 내 사진에 맞춘 계획과 모든 집중 친구를 쓸 수 있어요.',
     compareTitle: '무료와 Plus 비교',
     free: '무료',
     plus: 'Plus',
