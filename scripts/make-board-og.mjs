@@ -1,5 +1,5 @@
 // Renders the vision board page's share cards (public/og/vision-board-<locale>.png)
-// from the page's own example boards. Run locally with the dev server up:
+// from the page's own example board. Run locally with the dev server up:
 //
 //   npm run dev
 //   CHROME=/path/to/chrome SITE=http://localhost:4321 node scripts/make-board-og.mjs
@@ -15,11 +15,9 @@ async function card(locale) {
   await page.setViewport({ width: 1200, height: 1100 });
   await page.goto(`${site}${locale === 'en' ? '' : `/${locale}`}/vision-board/`, { waitUntil: 'networkidle0' });
   const boards = [];
-  // The story size: the same tall shape as a phone, without the clock.
-  await page.evaluate(() => document.querySelector('[name=size][value=story]').click());
-  for (const id of ['selfcare', 'travel', 'health']) {
-    await page.evaluate((id) => document.querySelector(`[data-example=${id}]`).click(), id);
-    await page.waitForNetworkIdle();
+  for (const [mood, title] of [['pink', 'balloon'], ['warm', 'torn'], ['dark', 'serif']]) {
+    // The story size: the same tall shape as a phone, without the clock.
+    await page.evaluate((picks) => picks.forEach(([n, v]) => document.querySelector(`[name=${n}][value=${v}]`).click()), [['size', 'story'], ['mood', mood], ['titleStyle', title]]);
     await new Promise((r) => setTimeout(r, 800));
     boards.push(await page.evaluate(() => document.querySelector('[data-canvas]').toDataURL('image/png')));
   }

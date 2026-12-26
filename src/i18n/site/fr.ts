@@ -293,8 +293,6 @@ export default {
     noScript: 'Cet outil a besoin de JavaScript. Active-le, puis recharge la page.',
     canvas: 'Ton vision board. Touche une photo pour l’ajuster.',
     exampleNote: 'Ceci est un exemple. Ajoute tes photos pour en faire le tien.',
-    examplesLabel: 'Exemples',
-    examples: { health: 'Santé', workout: 'Sport', money: 'Argent', travel: 'Voyage', selfcare: 'Bien-être' },
     tapNote: 'Touche une photo pour la déplacer, l’agrandir ou l’échanger.',
     clockNote: 'L’heure est là seulement pour montrer ce que ton écran verrouillé recouvre.',
     add: 'Ajouter des photos',

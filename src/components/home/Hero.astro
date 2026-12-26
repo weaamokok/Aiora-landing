@@ -4,7 +4,7 @@ import Icon from '../Icon.astro';
 import StoreBadges from '../StoreBadges.astro';
 import { copy } from '../../i18n';
 import { localePath, type Locale } from '../../i18n/locales';
-import { exampleIds } from '../../data/example-boards';
+import { sampleBoards } from '../../data/sample-boards';
 
 interface Props {
   locale: Locale;
@@ -31,7 +31,7 @@ const saved = {
     <div class="hero-copy">
       <a class="board-link" href={localePath(locale, '/vision-board')} data-board-link="hero">
         <span class="board-minis" aria-hidden="true">
-          {exampleIds.slice(0, 3).map((id) => <img src={`/boards/${id}-mini.webp`} alt="" width="22" height="34" />)}
+          {sampleBoards.slice(0, 3).map(({ mood }) => <img src={`/boards/${mood}-mini.webp`} alt="" width="22" height="34" />)}
         </span>
         {t.visionBoard.heading}
       </a>
