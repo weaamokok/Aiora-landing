@@ -30,6 +30,8 @@ const c = t.visionBoard;
 const keys = <T extends object>(o: T) => Object.keys(o) as (keyof T & string)[];
 const rgb = (v: number[]) => `rgb(${v.join(' ')})`;
 const route = '/vision-board';
+// On a phone one of these shows at a time.
+const tabs = { photos: c.photos, mood: c.mood, title: c.titleLabel, words: c.words, layout: c.layout, size: c.size };
 
 const jsonLd = [
   {
@@ -84,9 +86,15 @@ const jsonLd = [
       </div>
 
       <div class="controls">
-        <div class="thumbs" data-thumbs hidden></div>
+        <div class="tabs">
+          {keys(tabs).map((id) => (
+            <button type="button" data-tab={id} aria-pressed={id === 'mood' ? 'true' : 'false'}>{tabs[id]}</button>
+          ))}
+        </div>
 
-        <fieldset>
+        <div class="thumbs panel" data-panel="photos" data-thumbs hidden></div>
+
+        <fieldset class="panel" data-panel="mood" data-open>
           <legend>{c.mood}</legend>
           <div class="row">
             {keys(moods).map((id, i) => (
@@ -99,7 +107,7 @@ const jsonLd = [
           </div>
         </fieldset>
 
-        <fieldset>
+        <fieldset class="panel" data-panel="size">
           <legend>{c.size}</legend>
           <div class="row">
             {keys(sizes).map((id, i) => (
@@ -112,7 +120,7 @@ const jsonLd = [
           </div>
         </fieldset>
 
-        <fieldset>
+        <fieldset class="panel" data-panel="layout">
           <legend>{c.layout}</legend>
           <div class="row">
             {keys(layouts).map((id, i) => (
@@ -124,7 +132,7 @@ const jsonLd = [
           </div>
         </fieldset>
 
-        <fieldset>
+        <fieldset class="panel" data-panel="title">
           <legend>{c.titleLabel}</legend>
           <input class="text" type="text" name="title" maxlength="40" value={c.titleDefault} aria-label={c.titleLabel} autocomplete="off" />
           <div class="row" role="group" aria-label={c.titleStyle}>
@@ -137,7 +145,7 @@ const jsonLd = [
           </div>
         </fieldset>
 
-        <fieldset>
+        <fieldset class="panel" data-panel="words">
           <legend>{c.words}</legend>
           <p class="hint">{c.wordsHint}</p>
           <div class="row" data-phrases>
@@ -154,7 +162,7 @@ const jsonLd = [
           </div>
         </fieldset>
 
-        <p class="hint">{c.privacy}</p>
+        <p class="hint privacy">{c.privacy}</p>
       </div>
     </form>
 
@@ -241,6 +249,10 @@ const jsonLd = [
     border-radius: var(--r-sm);
     box-shadow: var(--shadow-modal);
     cursor: pointer;
+    /* On an iPhone, holding a finger on the board would select it like text. */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
   }
 
   .stage[data-editing] canvas {
@@ -423,6 +435,10 @@ const jsonLd = [
     accent-color: var(--lilac-deep);
   }
 
+  .tabs {
+    display: none;
+  }
+
   .thumbs {
     display: flex;
     gap: var(--s-2);
@@ -519,31 +535,11 @@ const jsonLd = [
     font-size: var(--step-1);
   }
 
-  @media (max-width: 860px) {
+  /* A phone, either way up: the board is the screen and the choices are tabs under
+     it. Before there are photos it's still a page, with the example on top. */
+  @media (max-width: 860px), (max-height: 480px) {
     .vb {
-      padding-top: 92px;
-    }
-
-    .intro {
-      margin-bottom: var(--s-4);
-    }
-
-    .studio {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--s-5);
-    }
-
-    /* Stays in view while you scroll the choices, so each one shows at once. */
-    .stage {
-      top: 0;
-      z-index: var(--z-raised);
-      margin-inline: calc(var(--gutter) * -1);
-      padding: var(--s-3);
-      border-radius: 0 0 var(--r-lg) var(--r-lg);
-    }
-
-    .frame {
-      height: 40svh;
+      padding-top: 84px;
     }
 
     /* The board and its controls need the whole screen here. */
@@ -555,14 +551,264 @@ const jsonLd = [
       display: none;
     }
 
+    :global(body:has(.studio[data-mine])) {
+      padding-bottom: 0;
+    }
+
+    .intro {
+      margin-bottom: var(--s-3);
+    }
+
+    .intro .t-lede {
+      font-size: 1rem;
+    }
+
+    .studio {
+      --tools: 172px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      margin-inline: calc(var(--gutter) * -1);
+      background: var(--ground);
+    }
+
+    .stage {
+      position: static;
+      gap: var(--s-2);
+      padding: var(--s-3) var(--gutter);
+      border-radius: 0;
+    }
+
+    .frame {
+      height: 39svh;
+      contain: size;
+    }
+
+    .stage .add {
+      width: min(100%, 420px);
+    }
+
     .actions {
+      width: 100%;
+    }
+
+    .studio:not([data-mine]) :is([data-shuffle], [data-save], [data-tab='photos']) {
+      display: none;
+    }
+
+    /* ─── The choices ─── */
+    .controls,
+    .selected {
+      height: var(--tools);
+      padding: var(--s-3) var(--gutter) 0;
+      background: var(--surface);
+      border-radius: var(--r-lg) var(--r-lg) 0 0;
+    }
+
+    .controls {
+      grid-template-rows: minmax(0, 1fr) 52px;
+      gap: 0;
+    }
+
+    .tabs {
+      grid-row: 2;
+      display: flex;
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--s-2);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    :is(.tabs, .panel .row, .selected, .actions) {
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .tabs button {
+      flex: 1 0 auto;
+      min-height: 48px;
+      padding: 0 10px;
+      border: 0;
+      background: none;
+      color: var(--ink-2);
+      font-size: 0.9rem;
+      font-weight: 560;
+    }
+
+    .tabs button[aria-pressed='true'] {
+      color: var(--lilac-deep);
+      font-weight: 700;
+    }
+
+    .panel {
+      align-content: center;
+      gap: var(--s-2);
+    }
+
+    .panel:not([data-open]) {
+      display: none;
+    }
+
+    .panel legend,
+    .panel .hint {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    /* One row to swipe, so every tab is the same height and the board stays put. */
+    .panel .row,
+    .thumbs {
+      flex-wrap: nowrap;
+      margin: 0 calc(var(--gutter) * -1);
+      padding: 6px var(--gutter);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .panel .row > :global(*) {
+      flex: none;
+    }
+
+    .panel .row > :global(:first-child),
+    .tabs > :global(:first-child) {
+      margin-inline-start: auto;
+    }
+
+    .panel .row > :global(:last-child),
+    .tabs > :global(:last-child) {
+      margin-inline-end: auto;
+    }
+
+    .panel .text,
+    .own .btn {
+      min-height: 44px;
+    }
+
+    .thumbs {
+      align-items: center;
+    }
+
+    .thumbs :global(button) {
+      width: 68px;
+      height: 68px;
+    }
+
+    .privacy {
+      position: absolute;
+      inset-inline: var(--gutter);
+      margin-top: calc(var(--tools) + var(--s-3));
+      text-align: center;
+    }
+
+    .controls {
+      position: relative;
+      margin-bottom: var(--s-7);
+    }
+
+    /* ─── With photos: an editor the size of the screen ─── */
+    :global(body:has(.studio[data-mine]) :is(.topbar, footer)),
+    .vb:has(.studio[data-mine]) :is(.intro, .faq),
+    .studio[data-mine] .privacy {
+      display: none;
+    }
+
+    .vb:has(.studio[data-mine]) {
+      padding-block: 0;
+    }
+
+    .studio[data-mine] {
+      height: 100dvh;
+      grid-template-rows: 60px minmax(0, 1fr) calc(var(--tools) + env(safe-area-inset-bottom));
+      overflow: clip;
+    }
+
+    .studio[data-mine] .stage {
+      display: contents;
+    }
+
+    .studio[data-mine] :is(.actions, .note) {
+      grid-row: 1;
+      align-self: center;
+      padding-inline: var(--gutter);
+    }
+
+    .studio[data-mine] .actions {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
       gap: 6px;
     }
 
-    .actions .btn {
+    .studio[data-mine] .actions .btn {
+      width: auto;
       min-height: 44px;
-      padding-inline: 12px;
-      font-size: 0.875rem;
+      padding-inline: clamp(9px, 3.4vw, 18px);
+      font-size: clamp(0.8rem, 3.7vw, 0.95rem);
+    }
+
+    .studio[data-mine] [data-save] {
+      margin-inline-start: auto;
+    }
+
+    /* The hint takes the buttons' place while a photo is picked. */
+    .studio[data-mine] .stage:not([data-editing]) .note {
+      display: none;
+    }
+
+    .studio[data-mine] .frame {
+      grid-row: 2;
+      align-self: stretch;
+      height: auto;
+      margin: 0 var(--gutter) var(--s-4);
+      width: auto;
+    }
+
+    .studio[data-mine] canvas {
+      touch-action: none;
+    }
+
+    .studio[data-mine] :is(.controls, .selected) {
+      grid-row: 3;
+      align-self: stretch;
+      height: auto;
+      margin: 0;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .stage[data-editing] + .controls {
+      display: none;
+    }
+
+    .selected {
+      align-content: center;
+      gap: var(--s-2) 6px;
+    }
+
+    .selected .chip {
+      padding-inline: clamp(9px, 3.4vw, 18px);
+      font-size: clamp(0.8rem, 3.7vw, 0.95rem);
+      box-shadow: inset 0 0 0 1px rgb(28 43 47 / 0.12);
+    }
+
+    .selected .zoom {
+      flex: 1 0 100%;
+    }
+
+    .selected .zoom input {
+      flex: 1;
+    }
+
+    .studio[data-mine] .status {
+      grid-row: 2;
+      align-self: end;
+      justify-self: center;
+      z-index: var(--z-raised);
+      margin: 0 var(--gutter) var(--s-5);
+      padding: var(--s-2) var(--s-4);
+      border-radius: var(--r-md);
+      background: var(--ink);
+      color: #fff;
     }
 
     .done {
@@ -575,6 +821,28 @@ const jsonLd = [
 
     .vb-done {
       padding: var(--s-5);
+    }
+  }
+
+  /* A phone on its side: the board on one half, everything else on the other. */
+  @media (max-height: 480px) and (orientation: landscape) {
+    .studio[data-mine] {
+      grid-template: 60px minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.3fr);
+    }
+
+    .studio[data-mine] .frame {
+      grid-area: 1 / 1 / 3 / 2;
+      margin-block: var(--s-3);
+    }
+
+    .studio[data-mine] :is(.actions, .note) {
+      grid-area: 1 / 2;
+    }
+
+    .studio[data-mine] :is(.controls, .selected) {
+      grid-area: 2 / 2;
+      border-end-end-radius: 0;
+      border-start-end-radius: 0;
     }
   }
 </style>

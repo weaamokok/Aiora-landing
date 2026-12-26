@@ -306,6 +306,7 @@ export default {
     tooMany: '보드에는 사진을 {max}장까지 넣을 수 있어서 나머지는 빠졌어요.',
     unreadable: '열지 못한 사진: {count}장. JPG나 PNG로 해 보세요.',
     selected: { label: '이 사진', hint: '끌어서 틀 안에서 옮겨 보세요.', swapHint: '이제 자리를 바꿀 사진을 누르세요.', zoom: '확대', bigger: '더 크게', swap: '바꾸기', remove: '빼기', done: '완료' },
+    photos: '사진',
     mood: '분위기',
     moods: { warm: '따뜻하게', dark: '어둡게', pink: '핑크', green: '그린', original: '그대로' },
     layout: '배치',

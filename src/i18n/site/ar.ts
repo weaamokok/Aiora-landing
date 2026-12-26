@@ -370,6 +370,7 @@ export default {
       remove: 'احذف',
       done: 'تم',
     },
+    photos: 'الصور',
     mood: 'الأجواء',
     moods: { warm: 'دافئة', dark: 'داكنة', pink: 'وردية', green: 'خضراء', original: 'كما هي' },
     layout: 'الترتيب',

@@ -304,6 +304,7 @@ export default {
     tooMany: 'Ubao unabeba picha {max}, kwa hiyo zilizobaki hazikuongezwa.',
     unreadable: 'Picha zilizoshindwa kufunguka: {count}. Jaribu JPG au PNG.',
     selected: { label: 'Picha hii', hint: 'Iburute ili kuisogeza ndani ya fremu yake.', swapHint: 'Sasa gusa picha unayotaka kubadilishana nayo.', zoom: 'Kuza', bigger: 'Kubwa zaidi', swap: 'Badilisha', remove: 'Ondoa', done: 'Tayari' },
+    photos: 'Picha',
     mood: 'Mwonekano',
     moods: { warm: 'Wa joto', dark: 'Wa giza', pink: 'Wa waridi', green: 'Wa kijani', original: 'Kama zilivyo' },
     layout: 'Mpangilio',

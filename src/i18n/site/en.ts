@@ -419,6 +419,7 @@ export const en = {
       remove: 'Remove',
       done: 'Done',
     },
+    photos: 'Photos',
     mood: 'Mood',
     moods: { warm: 'Warm', dark: 'Dark', pink: 'Pink', green: 'Green', original: 'As they are' },
     layout: 'Layout',
