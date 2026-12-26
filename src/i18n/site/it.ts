@@ -117,7 +117,8 @@ export default {
   footer: { tagline: 'Tutto quello che hai in testa, in un posto dove succederà.', product: 'Prodotto', help: 'Aiuto', legal: 'Note legali', support: 'Assistenza', deleteAccount: 'Elimina il tuo account', privacy: 'Informativa sulla privacy', terms: 'Termini di servizio', account: 'Gestisci l’abbonamento web', rights: '© {year} Aiora' },
   faqPage: {
     title: 'Domande e risposte',
-    description: 'Come funziona Aiora, cosa è gratis, cosa aggiunge Plus e che fine fanno i tuoi dati.',
+    metaTitle: 'FAQ Aiora: svuota la testa e pianifica la giornata',
+    description: 'Cos’è Aiora, come funziona per svuotare la testa e pianificare la giornata, cosa è gratis, cosa aggiunge Plus e che fine fanno i tuoi dati.',
     lede: 'Tutto quello che le persone chiedono prima di scaricarla, e qualcosa che chiedono dopo.',
     stillTitle: 'Hai ancora qualche dubbio?',
     stillBody: 'Scrivici. Ogni messaggio lo legge una persona.',
@@ -163,7 +164,8 @@ export default {
   },
   support: {
     title: 'Assistenza',
-    description: 'Aiuto con Aiora: acquisti, sincronizzazione, notifiche e il tuo account.',
+    metaTitle: 'Assistenza Aiora: sincronizzazione, promemoria e accesso',
+    description: 'Soluzioni rapide per l’app Aiora: programma non sincronizzato, promemoria che non arrivano, problemi di accesso o Plus che non compare. Ti risponde una persona.',
     lede: 'Quasi tutto si risolve in fretta. Se il tuo problema no, scrivici e ti risponderà una persona.',
     emailTitle: 'Scrivici',
     emailBody: 'Raccontaci cosa è successo, cosa ti aspettavi e che telefono usi. Gli screenshot aiutano.',
@@ -200,7 +202,8 @@ export default {
   },
   plusPage: {
     title: 'Aiora Plus',
-    description: 'Rigenerazioni illimitate del programma, programmi modellati sulle tue foto, tutti i compagni di concentrazione e i livelli di stretching, e obiettivi settimanali senza limiti.',
+    metaTitle: 'Aiora Plus: cosa è gratis e cosa aggiunge Plus',
+    description: 'Svuotare la testa, attività, calendario e il tuo primo programma IA sono gratis. Plus aggiunge rigenerazioni illimitate e programmi modellati sulle tue foto.',
     compareTitle: 'Gratis e Plus a confronto',
     free: 'Gratis',
     plus: 'Plus',

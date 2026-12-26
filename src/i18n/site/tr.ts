@@ -115,7 +115,8 @@ export default {
   footer: { tagline: 'Aklındaki her şey, gerçekleşeceği bir yerde.', product: 'Ürün', help: 'Yardım', legal: 'Yasal', support: 'Destek', deleteAccount: 'Hesabını sil', privacy: 'Gizlilik politikası', terms: 'Hizmet şartları', account: 'Web aboneliğini yönet', rights: '© {year} Aiora' },
   faqPage: {
     title: 'Sorular ve cevaplar',
-    description: 'Aiora nasıl çalışır, neler ücretsiz, Plus neler ekler ve verilerine ne olur.',
+    metaTitle: 'Aiora SSS: Zihin Boşaltma ve Günlük Planlama',
+    description: 'Aiora nedir, zihin boşaltma ve günlük plan nasıl çalışır, neler ücretsiz, Plus neler ekler ve verilerine ne olur. Kısa ve net cevaplar.',
     lede: 'İnsanların indirmeden önce sorduğu her şey, ve sonra sordukları birkaç şey.',
     stillTitle: 'Hâlâ merak ettiğin bir şey mi var?',
     stillBody: 'Bize yaz. Her mesajı gerçek bir insan okur.',
@@ -161,7 +162,8 @@ export default {
   },
   support: {
     title: 'Destek',
-    description: 'Aiora için yardım: satın alımlar, senkronizasyon, bildirimler ve hesabın.',
+    metaTitle: 'Aiora Destek: Senkronizasyon, Hatırlatma ve Giriş',
+    description: 'Aiora uygulaması için hızlı çözümler: senkronize olmayan plan, gelmeyen hatırlatmalar, giriş sorunu ya da görünmeyen Plus. Olmadıysa yaz, bir insan yanıtlar.',
     lede: 'Çoğu şeyin hızlı bir çözümü var. Seninkinin yoksa bize yaz, gerçek bir insan yanıtlayacak.',
     emailTitle: 'Bize yaz',
     emailBody: 'Ne olduğunu, ne beklediğini ve hangi telefonu kullandığını anlat. Ekran görüntüleri işe yarar.',
@@ -198,7 +200,8 @@ export default {
   },
   plusPage: {
     title: 'Aiora Plus',
-    description: 'Sınırsız plan yenileme, fotoğraflarına göre planlar, tüm odak arkadaşları ve esneme seviyeleri, sınırsız haftalık hedef.',
+    metaTitle: 'Aiora Plus: Neler Ücretsiz, Plus Neler Ekler?',
+    description: 'Zihin boşaltma, görevler, takvim ve ilk yapay zekâ planın ücretsiz. Plus; sınırsız plan yenileme, fotoğraflarına göre planlar ve tüm odak arkadaşlarını ekler.',
     compareTitle: 'Ücretsiz ve Plus, yan yana',
     free: 'Ücretsiz',
     plus: 'Plus',

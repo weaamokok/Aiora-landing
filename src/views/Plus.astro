@@ -15,7 +15,7 @@ const { t, app } = copy(locale);
 const p = t.plusPage;
 const days = t.plus.trialDays;
 ---
-<Base locale={locale} route="/plus" title={`${p.title} · Aiora`} description={p.description} tone="dark">
+<Base locale={locale} route="/plus" title={p.metaTitle} description={p.description} tone="dark">
   <div class="plus-top">
     <DuskPlus locale={locale} asHero showCta={false}>
       {/* Web purchase is paused until we have web billing — Plus is sold in the app only.

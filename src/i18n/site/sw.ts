@@ -115,7 +115,8 @@ export default {
   footer: { tagline: 'Kila kilicho akilini mwako, mahali kitakapotokea.', product: 'Bidhaa', help: 'Msaada', legal: 'Kisheria', support: 'Msaada', deleteAccount: 'Futa akaunti yako', privacy: 'Sera ya faragha', terms: 'Masharti ya huduma', account: 'Dhibiti usajili wa wavuti', rights: '© {year} Aiora' },
   faqPage: {
     title: 'Maswali na majibu',
-    description: 'Jinsi Aiora inavyofanya kazi, kilicho bure, kile Plus inachoongeza, na kinachotokea kwa data yako.',
+    metaTitle: 'Maswali kuhusu Aiora: kumimina mawazo na kupanga siku',
+    description: 'Aiora ni nini, jinsi kumimina mawazo na mpango wa siku unavyofanya kazi, kilicho bure, kile Plus inachoongeza, na kinachotokea kwa data yako.',
     lede: 'Kila kitu watu huuliza kabla ya kupakua, na mambo machache wanayouliza baadaye.',
     stillTitle: 'Bado una swali?',
     stillBody: 'Tuandikie. Mtu halisi husoma kila ujumbe.',
@@ -161,7 +162,8 @@ export default {
   },
   support: {
     title: 'Msaada',
-    description: 'Pata msaada kuhusu Aiora: manunuzi, usawazishaji, arifa na akaunti yako.',
+    metaTitle: 'Msaada wa Aiora: usawazishaji, vikumbusho na kuingia',
+    description: 'Suluhisho za haraka za programu ya Aiora: mpango haujasawazishwa, vikumbusho havifiki, shida ya kuingia au Plus haionekani. Mtu halisi atakujibu.',
     lede: 'Mambo mengi yana suluhisho la haraka. Kama lako halina, tuandikie na mtu halisi atakujibu.',
     emailTitle: 'Tuandikie',
     emailBody: 'Tueleze kilichotokea, ulichotarajia, na simu unayotumia. Picha za skrini husaidia.',
@@ -198,7 +200,8 @@ export default {
   },
   plusPage: {
     title: 'Aiora Plus',
-    description: 'Kutengeneza mpango upya bila kikomo, mipango inayozingatia picha zako, wenzi wote wa umakini na viwango vyote vya kunyoosha, na malengo ya wiki bila kikomo.',
+    metaTitle: 'Aiora Plus: kilicho bure na kile Plus inachoongeza',
+    description: 'Kumimina mawazo, kazi, kalenda na mpango wako wa kwanza wa AI ni bure. Plus huongeza kutengeneza mpango upya bila kikomo na mipango inayozingatia picha zako.',
     compareTitle: 'Bure na Plus, bega kwa bega',
     free: 'Bure',
     plus: 'Plus',
