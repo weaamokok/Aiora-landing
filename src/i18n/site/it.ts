@@ -306,6 +306,7 @@ export default {
     tooMany: 'Ci stanno {max} foto, quindi le altre sono rimaste fuori.',
     unreadable: 'Foto che non si aprono: {count}. Prova con JPG o PNG.',
     selected: { label: 'Questa foto', hint: 'Trascinala per spostarla nella sua cornice.', swapHint: 'Ora tocca la foto con cui scambiarla.', zoom: 'Zoom', bigger: 'Più grande', swap: 'Scambia', remove: 'Togli', done: 'Fatto' },
+    photos: 'Foto',
     mood: 'Atmosfera',
     moods: { warm: 'Calda', dark: 'Scura', pink: 'Rosa', green: 'Verde', original: 'Così come sono' },
     layout: 'Disposizione',

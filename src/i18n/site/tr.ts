@@ -304,6 +304,7 @@ export default {
     tooMany: 'Bir panoya en fazla {max} fotoğraf sığıyor, gerisi eklenmedi.',
     unreadable: 'Açılamayan fotoğraf: {count}. JPG ya da PNG dene.',
     selected: { label: 'Bu fotoğraf', hint: 'Çerçevesinin içinde kaydırmak için sürükle.', swapHint: 'Şimdi yer değiştireceği fotoğrafa dokun.', zoom: 'Yakınlaştır', bigger: 'Daha büyük', swap: 'Yer değiştir', remove: 'Kaldır', done: 'Tamam' },
+    photos: 'Fotoğraflar',
     mood: 'Atmosfer',
     moods: { warm: 'Sıcak', dark: 'Koyu', pink: 'Pembe', green: 'Yeşil', original: 'Olduğu gibi' },
     layout: 'Düzen',

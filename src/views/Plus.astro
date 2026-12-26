@@ -233,6 +233,8 @@ const days = t.plus.trialDays;
   }
 
   .table-scroll {
+    /* Holds the hidden labels in, or they widen the page. */
+    position: relative;
     margin-top: var(--s-6);
     overflow-x: auto;
     border-radius: var(--r-lg);
@@ -272,6 +274,29 @@ const days = t.plus.trialDays;
   td {
     width: 22%;
     white-space: nowrap;
+  }
+
+  /* All three columns fit a phone, so Plus is never off screen. */
+  @media (max-width: 560px) {
+    table {
+      min-width: 0;
+    }
+
+    th,
+    td {
+      padding: 12px 8px;
+      font-size: 0.92rem;
+    }
+
+    :is(th, td):first-child {
+      padding-inline-start: 16px;
+    }
+
+    .val {
+      display: block;
+      font-size: 0.75rem;
+      line-height: 1.35;
+    }
   }
 
   .yes {

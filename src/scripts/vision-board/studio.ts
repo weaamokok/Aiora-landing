@@ -132,6 +132,17 @@ function outlineSelected(bufferScale: number): void {
 }
 
 // ─── Photos ──────────────────────────────────────────────────────────────────
+function openPanel(id: string): void {
+  form.querySelectorAll<HTMLElement>('[data-panel]').forEach((panel) => panel.toggleAttribute('data-open', panel.dataset.panel === id));
+  form.querySelectorAll<HTMLElement>('[data-tab]').forEach((tab) => tab.setAttribute('aria-pressed', String(tab.dataset.tab === id)));
+}
+form.addEventListener('click', (e) => {
+  const tab = (e.target as HTMLElement).closest<HTMLElement>('[data-tab]');
+  if (!tab) return;
+  openPanel(tab.dataset.tab!);
+  tab.scrollIntoView({ block: 'nearest', inline: 'center' });
+});
+
 const say = (text: string) => (find('status').textContent = text);
 
 function showNote(): void {
@@ -210,6 +221,7 @@ function pick(index: number | null): void {
 function drawThumbs(): void {
   const strip = find('thumbs');
   strip.hidden = examples;
+  form.toggleAttribute('data-mine', !examples);
   strip.replaceChildren(
     ...(examples ? [] : photos).map((photo, i) => {
       const button = document.createElement('button');
@@ -234,16 +246,34 @@ function drawThumbs(): void {
 
 // ─── Touching the board ──────────────────────────────────────────────────────
 let drag: { x: number; y: number; moved: boolean } | null = null;
+const fingers = new Map<number, { x: number; y: number }>();
+/** Two fingers on the picked photo: how far apart they started, and its zoom then. */
+let pinch: { apart: number; zoom: number } | null = null;
 
-// Only the first finger: a second one would make the photo jump between the two.
+function apart(): number {
+  const [a, b] = [...fingers.values()];
+  return Math.hypot(a!.x - b!.x, a!.y - b!.y);
+}
+
 canvas.addEventListener('pointerdown', (e) => {
-  if (!e.isPrimary) return;
-  drag = { x: e.clientX, y: e.clientY, moved: false };
-  if (selected !== null) canvas.setPointerCapture(e.pointerId);
+  fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  canvas.setPointerCapture(e.pointerId);
+  // A second finger ends the drag, or the photo would jump between the two.
+  drag = fingers.size === 1 ? { x: e.clientX, y: e.clientY, moved: false } : null;
+  pinch = fingers.size === 2 && selected !== null && !swapping ? { apart: apart(), zoom: photos[selected]!.placement.zoom } : null;
 });
 
 canvas.addEventListener('pointermove', (e) => {
-  if (!drag || !e.isPrimary) return;
+  if (!fingers.has(e.pointerId)) return;
+  fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pinch && selected !== null) {
+    const { placement } = photos[selected]!;
+    placement.zoom = Math.min(Number(zoom.max), Math.max(1, (pinch.zoom * apart()) / Math.max(1, pinch.apart)));
+    zoom.value = String(placement.zoom);
+    refresh();
+    return;
+  }
+  if (!drag) return;
   const [dx, dy] = [e.clientX - drag.x, e.clientY - drag.y];
   if (!drag.moved && Math.hypot(dx, dy) < 6) return;
   drag.moved = true;
@@ -260,14 +290,18 @@ canvas.addEventListener('pointermove', (e) => {
 });
 
 canvas.addEventListener('pointerup', (e) => {
-  if (!e.isPrimary) return;
+  fingers.delete(e.pointerId);
+  pinch = null;
   const tapped = drag && !drag.moved;
   drag = null;
   if (!tapped || !scene || examples) return;
   const box = canvas.getBoundingClientRect();
   pick(photoAt(scene, (e.clientX - box.left) / scale, (e.clientY - box.top) / scale));
 });
-canvas.addEventListener('pointercancel', () => (drag = null));
+canvas.addEventListener('pointercancel', (e) => {
+  fingers.delete(e.pointerId);
+  drag = pinch = null;
+});
 
 zoom.addEventListener('input', () => {
   photos[selected!]!.placement.zoom = Number(zoom.value);
@@ -316,6 +350,7 @@ function addOwnWords(): void {
   chip.querySelector('span')!.textContent = text;
   // First, so a full board drops one of our lines rather than theirs.
   list.prepend(chip);
+  list.scrollLeft = 0;
   own.value = '';
   refresh();
 }
@@ -410,6 +445,7 @@ find('close').addEventListener('click', () => dialog.close());
 
 function showExamples(): void {
   examples = true;
+  openPanel('mood');
   photos = drawExamples().map((c) => place(store.addDrawing(c)));
 }
 

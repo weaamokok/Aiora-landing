@@ -304,6 +304,7 @@ export default {
     tooMany: 'Un vision board contient {max} photos au maximum. Les autres n’ont pas été ajoutées.',
     unreadable: 'Photos impossibles à ouvrir : {count}. Essaie en JPG ou PNG.',
     selected: { label: 'Cette photo', hint: 'Fais-la glisser pour la déplacer dans son cadre.', swapHint: 'Touche maintenant la photo avec laquelle l’échanger.', zoom: 'Zoom', bigger: 'Plus grande', swap: 'Échanger', remove: 'Retirer', done: 'OK' },
+    photos: 'Photos',
     mood: 'Ambiance',
     moods: { warm: 'Chaude', dark: 'Sombre', pink: 'Rose', green: 'Verte', original: 'Sans filtre' },
     layout: 'Disposition',
