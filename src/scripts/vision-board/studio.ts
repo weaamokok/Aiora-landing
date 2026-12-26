@@ -1,6 +1,5 @@
 import { track } from '../analytics';
 import { detectPlatform } from '../store-links';
-import { drawExamples } from './examples';
 import { loadFaces } from './lettering';
 import { PhotoStore } from './photos';
 import { compose, cropOf, paint, photoAt, type Board, type BoardPhoto, type Scene } from './scene';
@@ -8,6 +7,7 @@ import type { SiteCopy } from '../../i18n/site/en';
 import { Arranger, layouts, type LayoutId } from './layouts';
 import type { MoodId } from './moods';
 import type { SizeId } from './sizes';
+import { exampleBoards, exampleIds, type ExampleId } from '../../data/example-boards';
 import type { TitleId } from './titles';
 
 const MAX_PHOTOS = 40;
@@ -77,6 +77,8 @@ function refresh(): void {
 
 async function paintPreview(): Promise<void> {
   const board = readBoard();
+  // The example's photos are still on their way.
+  if (!board.photos.length) return;
   await loadFaces(board.title + board.phrases.join(''));
   const next = compose(ctx, board, arranger);
   const fit = Math.min(frame.clientWidth / next.size.width, frame.clientHeight / next.size.height);
@@ -221,6 +223,7 @@ function pick(index: number | null): void {
 function drawThumbs(): void {
   const strip = find('thumbs');
   strip.hidden = examples;
+  find('examples').hidden = !examples;
   form.toggleAttribute('data-mine', !examples);
   strip.replaceChildren(
     ...(examples ? [] : photos).map((photo, i) => {
@@ -319,7 +322,10 @@ find('swap').addEventListener('click', () => {
 });
 find('remove').addEventListener('click', () => {
   const [gone] = photos.splice(selected!, 1);
-  if (!photos.length) showExamples();
+  if (!photos.length) {
+    openPanel('mood');
+    showExample(example);
+  }
   select(null);
   forget([gone!]);
 });
@@ -412,6 +418,7 @@ async function save(): Promise<void> {
   const board = readBoard();
   say('');
   try {
+    await arriving;
     await painting;
     const file = new File([await render(board)], `aiora-vision-board-${board.size}.png`, { type: 'image/png' });
     showResult(file, board);
@@ -443,12 +450,42 @@ function showResult(file: File, board: Board): void {
 }
 find('close').addEventListener('click', () => dialog.close());
 
-function showExamples(): void {
+let example: ExampleId = exampleIds[0]!;
+let arriving: Promise<void> = Promise.resolve();
+
+function showExample(id: ExampleId): void {
+  example = id;
   examples = true;
-  openPanel('mood');
-  photos = drawExamples().map((c) => place(store.addDrawing(c)));
+  form.querySelectorAll<HTMLElement>('[data-example]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.example === id)));
+  arriving = loadExample(id).catch(console.error);
 }
 
-showExamples();
+/** Not in turn with the rest of the work: someone's own photos never wait for an example. */
+async function loadExample(id: ExampleId): Promise<void> {
+  const { photos: count, mood, title, seed: look } = exampleBoards[id];
+  const loaded = await Promise.all(
+    Array.from({ length: count }, async (_, i) => {
+      const response = await fetch(`/boards/examples/${id}/${i + 1}.webp`);
+      if (!response.ok) throw new Error(`${response.url}: ${response.status}`);
+      return place(await store.addFile(await response.blob()));
+    }),
+  );
+  if (!examples || example !== id) {
+    for (const photo of loaded) store.remove(photo.id);
+    return;
+  }
+  const old = photos;
+  photos = loaded;
+  seed = look;
+  form.querySelector<HTMLInputElement>(`[name=mood][value=${mood}]`)!.checked = true;
+  form.querySelector<HTMLInputElement>(`[name=titleStyle][value=${title}]`)!.checked = true;
+  await forget(old);
+}
+
+find('examples').addEventListener('click', (e) => {
+  const button = (e.target as HTMLElement).closest<HTMLElement>('[data-example]');
+  if (button) showExample(button.dataset.example as ExampleId);
+});
+
+showExample(example);
 showNote();
-refresh();

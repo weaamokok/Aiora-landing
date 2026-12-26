@@ -1,8 +1,7 @@
 ---
 import { copy } from '../../i18n';
 import { localePath, type Locale } from '../../i18n/locales';
-import { sampleBoards } from '../../data/sample-boards';
-import { moods } from '../../scripts/vision-board/moods';
+import { exampleIds } from '../../data/example-boards';
 
 interface Props {
   locale: Locale;
@@ -19,24 +18,17 @@ const c = copy(locale).t.visionBoard;
       <p class="t-small free">{c.teaser.note}</p>
     </div>
     <div class="show" data-deck>
-      {/* The colours below are the real buttons; tapping a board is a shortcut to the same thing. */}
+      {/* The names below are the real buttons; tapping a board is a shortcut to the same thing. */}
       <div class="deck" aria-hidden="true">
-        {sampleBoards.map(({ mood }, i) => (
-          <button type="button" class="card" data-card={i} data-at={i} tabindex="-1">
-            <img src={`/boards/${mood}.webp`} alt="" width="600" height="1067" loading="lazy" decoding="async" />
+        {exampleIds.map((id, i) => (
+          <button type="button" class="card" data-card={i} data-at={i === exampleIds.length - 1 ? -1 : i} tabindex="-1">
+            <img src={`/boards/${id}.webp`} alt="" width="600" height="1067" loading="lazy" decoding="async" />
           </button>
         ))}
       </div>
-      <div class="dots" role="group" aria-label={c.mood}>
-        {sampleBoards.map(({ mood }, i) => (
-          <button
-            type="button"
-            class="dot"
-            data-card={i}
-            aria-label={c.moods[mood]}
-            aria-pressed={i === 0 ? 'true' : 'false'}
-            style={`background-image: linear-gradient(135deg, ${moods[mood].papers[1]} 50%, ${moods[mood].accent} 50%)`}
-          ></button>
+      <div class="names" role="group" aria-label={c.examplesLabel}>
+        {exampleIds.map((id, i) => (
+          <button type="button" class="name" data-card={i} aria-pressed={i === 0 ? 'true' : 'false'}>{c.examples[id]}</button>
         ))}
       </div>
     </div>
@@ -46,13 +38,16 @@ const c = copy(locale).t.visionBoard;
 <script>
   const deck = document.querySelector<HTMLElement>('[data-deck]')!;
   const cards = [...deck.querySelectorAll<HTMLElement>('.card')];
-  const dots = [...deck.querySelectorAll<HTMLElement>('.dot')];
+  const names = [...deck.querySelectorAll<HTMLElement>('.name')];
   deck.addEventListener('click', (e) => {
     const picked = (e.target as HTMLElement).closest<HTMLElement>('[data-card]');
     if (!picked) return;
     const front = Number(picked.dataset.card);
-    cards.forEach((card, i) => (card.dataset.at = String((i - front + cards.length) % cards.length)));
-    dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === front)));
+    cards.forEach((card, i) => {
+      const at = (i - front + cards.length) % cards.length;
+      card.dataset.at = String(at === cards.length - 1 ? -1 : at);
+    });
+    names.forEach((name, i) => name.setAttribute('aria-pressed', String(i === front)));
   });
 </script>
 
@@ -126,26 +121,31 @@ const c = copy(locale).t.visionBoard;
     transform: translateX(47%) rotate(7deg) scale(0.88);
   }
 
-  .card[data-at='3'] {
+  .card[data-at='-1'] {
     z-index: 2;
     transform: translateX(-47%) rotate(-7deg) scale(0.88);
   }
 
-  .dots {
+  .names {
     display: flex;
-    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--s-2);
   }
 
-  .dot {
-    width: 44px;
-    height: 44px;
-    border: 4px solid var(--ground);
-    border-radius: 50%;
-    background-origin: border-box;
+  .name {
+    min-height: 44px;
+    padding: 0 var(--s-4);
+    border: 0;
+    border-radius: var(--r-pill);
+    background: #fff;
+    font-size: 0.95rem;
+    font-weight: 560;
   }
 
-  .dot[aria-pressed='true'] {
-    box-shadow: 0 0 0 3px var(--lilac-deep);
+  .name[aria-pressed='true'] {
+    background: var(--lilac-deep);
+    color: #fff;
   }
 
   @media (max-width: 860px) {
