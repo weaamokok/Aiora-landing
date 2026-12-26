@@ -22,13 +22,17 @@ function setFont(ctx: Ctx, face: Face, size: number, text: string): void {
   ctx.textBaseline = 'alphabetic';
 }
 
+const hangul = /[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]/;
+/** Almost 2 MB, so only for words that need them. */
+const korean = /Song Myung|Black Han Sans|Nanum Pen Script|Gowun Batang/;
+
 /** Canvas text doesn't wait for web fonts, so they load before the first draw. */
 export async function loadFaces(text: string): Promise<void> {
   // Korean fonts come as hundreds of small files whose list alone is heavy, so only that page loads it.
   if (document.documentElement.lang === 'ko') await import('./faces-ko').catch(() => {}); // the system's Korean font will do
   const wanted = Object.values(faces).flatMap((face) => {
     const [, weight = '', families = ''] = /^(\d+ )?(.*)$/.exec(face)!;
-    return families.split(', ').filter((f) => f.startsWith("'")).map((f) => `${weight}40px ${f}`);
+    return families.split(', ').filter((f) => f.startsWith("'") && (hangul.test(text) || !korean.test(f))).map((f) => `${weight}40px ${f}`);
   });
   await Promise.allSettled(wanted.map((font) => document.fonts.load(font, text || 'a')));
 }

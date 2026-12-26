@@ -293,8 +293,6 @@ export default {
     noScript: 'Zana hii inahitaji JavaScript. Iwashe kisha upakie ukurasa upya.',
     canvas: 'Ubao wako wa maono. Gusa picha ili kuirekebisha.',
     exampleNote: 'Huu ni mfano. Ongeza picha zako uwe wako.',
-    examplesLabel: 'Mifano',
-    examples: { health: 'Afya', workout: 'Mazoezi', money: 'Pesa', travel: 'Safari', selfcare: 'Kujitunza' },
     tapNote: 'Gusa picha ili kuisogeza, kuikuza au kuibadilisha nafasi.',
     clockNote: 'Saa ipo hapa tu kukuonyesha sehemu inayofunikwa na skrini iliyofungwa.',
     add: 'Ongeza picha',

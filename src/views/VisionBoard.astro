@@ -16,7 +16,6 @@ import Base from '../layouts/Base.astro';
 import StoreBadges from '../components/StoreBadges.astro';
 import { copy } from '../i18n';
 import { localePath, type Locale } from '../i18n/locales';
-import { exampleBoards, exampleIds } from '../data/example-boards';
 import { layouts } from '../scripts/vision-board/layouts';
 import { moods } from '../scripts/vision-board/moods';
 import { sizes } from '../scripts/vision-board/sizes';
@@ -28,7 +27,6 @@ interface Props {
 const { locale } = Astro.props;
 const { t } = copy(locale);
 const c = t.visionBoard;
-const first = exampleBoards[exampleIds[0]!];
 const keys = <T extends object>(o: T) => Object.keys(o) as (keyof T & string)[];
 const rgb = (v: number[]) => `rgb(${v.join(' ')})`;
 const route = '/vision-board';
@@ -66,11 +64,6 @@ const jsonLd = [
         <div class="frame" data-frame>
           <canvas data-canvas tabindex="-1" role="img" aria-label={c.canvas}></canvas>
         </div>
-        <div class="examples" data-examples role="group" aria-label={c.examplesLabel}>
-          {exampleIds.map((id, i) => (
-            <button class="chip" type="button" data-example={id} aria-pressed={i === 0 ? 'true' : 'false'}>{c.examples[id]}</button>
-          ))}
-        </div>
         <p class="note" data-note>{c.exampleNote}</p>
 
         <div class="actions" data-actions>
@@ -104,9 +97,9 @@ const jsonLd = [
         <fieldset class="panel" data-panel="mood" data-open>
           <legend>{c.mood}</legend>
           <div class="row">
-            {keys(moods).map((id) => (
+            {keys(moods).map((id, i) => (
               <label class="swatch">
-                <input type="radio" name="mood" value={id} checked={id === first.mood} />
+                <input type="radio" name="mood" value={id} checked={i === 0} />
                 <span class="dot" style={id === 'original' ? 'background: conic-gradient(#e58d72, #ffcf8e, #93a673, #5b8fc0, #8a63b8, #e58d72)' : `background: linear-gradient(135deg, ${moods[id].papers[1]} 50%, ${moods[id].accent} 50%)`}></span>
                 {c.moods[id]}
               </label>
@@ -143,9 +136,9 @@ const jsonLd = [
           <legend>{c.titleLabel}</legend>
           <input class="text" type="text" name="title" maxlength="40" value={c.titleDefault} aria-label={c.titleLabel} autocomplete="off" />
           <div class="row" role="group" aria-label={c.titleStyle}>
-            {keys(titles).map((id) => (
+            {keys(titles).map((id, i) => (
               <label class="chip">
-                <input class="visually-hidden" type="radio" name="titleStyle" value={id} checked={id === first.title} />
+                <input class="visually-hidden" type="radio" name="titleStyle" value={id} checked={i === 0} />
                 {c.titles[id]}
               </label>
             ))}
@@ -289,7 +282,6 @@ const jsonLd = [
   }
 
   .actions,
-  .examples,
   .selected,
   .row {
     display: flex;
@@ -299,17 +291,8 @@ const jsonLd = [
   }
 
   .actions,
-  .examples,
   .selected {
     justify-content: center;
-  }
-
-  .examples[hidden] {
-    display: none;
-  }
-
-  .examples .chip {
-    padding-inline: var(--s-3);
   }
 
   .btn--quiet {
@@ -598,20 +581,6 @@ const jsonLd = [
     .frame {
       height: 39svh;
       contain: size;
-    }
-
-    /* One row to swipe, so adding photos stays on the first screen. */
-    .examples {
-      width: calc(100% + var(--gutter) * 2);
-      flex-wrap: nowrap;
-      justify-content: safe center;
-      padding: 4px var(--gutter);
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .examples .chip {
-      flex: none;
     }
 
     .stage .add {

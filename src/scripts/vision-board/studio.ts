@@ -7,11 +7,12 @@ import type { SiteCopy } from '../../i18n/site/en';
 import { Arranger, layouts, type LayoutId } from './layouts';
 import type { MoodId } from './moods';
 import type { SizeId } from './sizes';
-import { exampleBoards, exampleIds, type ExampleId } from '../../data/example-boards';
 import type { TitleId } from './titles';
 
 const MAX_PHOTOS = 40;
 const BIGGER = 2.4;
+/** public/boards/example/1.webp and up; where they came from is in data/example-photos.md. */
+const EXAMPLE_PHOTOS = 10;
 
 const form = document.querySelector<HTMLFormElement>('[data-studio]')!;
 const find = <T extends HTMLElement>(name: string) => document.querySelector<T>(`[data-${name}]`)!;
@@ -223,7 +224,6 @@ function pick(index: number | null): void {
 function drawThumbs(): void {
   const strip = find('thumbs');
   strip.hidden = examples;
-  find('examples').hidden = !examples;
   form.toggleAttribute('data-mine', !examples);
   strip.replaceChildren(
     ...(examples ? [] : photos).map((photo, i) => {
@@ -324,7 +324,7 @@ find('remove').addEventListener('click', () => {
   const [gone] = photos.splice(selected!, 1);
   if (!photos.length) {
     openPanel('mood');
-    showExample(example);
+    showExample();
   }
   select(null);
   forget([gone!]);
@@ -415,10 +415,10 @@ find('save').addEventListener('click', () => {
 });
 
 async function save(): Promise<void> {
+  await arriving;
   const board = readBoard();
   say('');
   try {
-    await arriving;
     await painting;
     const file = new File([await render(board)], `aiora-vision-board-${board.size}.png`, { type: 'image/png' });
     showResult(file, board);
@@ -450,42 +450,29 @@ function showResult(file: File, board: Board): void {
 }
 find('close').addEventListener('click', () => dialog.close());
 
-let example: ExampleId = exampleIds[0]!;
 let arriving: Promise<void> = Promise.resolve();
 
-function showExample(id: ExampleId): void {
-  example = id;
+function showExample(): void {
   examples = true;
-  form.querySelectorAll<HTMLElement>('[data-example]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.example === id)));
-  arriving = loadExample(id).catch(console.error);
+  arriving = loadExample().catch(console.error);
 }
 
-/** Not in turn with the rest of the work: someone's own photos never wait for an example. */
-async function loadExample(id: ExampleId): Promise<void> {
-  const { photos: count, mood, title, seed: look } = exampleBoards[id];
+/** Not in turn with the rest of the work: someone's own photos never wait for the example. */
+async function loadExample(): Promise<void> {
   const loaded = await Promise.all(
-    Array.from({ length: count }, async (_, i) => {
-      const response = await fetch(`/boards/examples/${id}/${i + 1}.webp`);
+    Array.from({ length: EXAMPLE_PHOTOS }, async (_, i) => {
+      const response = await fetch(`/boards/example/${i + 1}.webp`);
       if (!response.ok) throw new Error(`${response.url}: ${response.status}`);
       return place(await store.addFile(await response.blob()));
     }),
   );
-  if (!examples || example !== id) {
+  if (!examples || photos.length) {
     for (const photo of loaded) store.remove(photo.id);
     return;
   }
-  const old = photos;
   photos = loaded;
-  seed = look;
-  form.querySelector<HTMLInputElement>(`[name=mood][value=${mood}]`)!.checked = true;
-  form.querySelector<HTMLInputElement>(`[name=titleStyle][value=${title}]`)!.checked = true;
-  await forget(old);
+  refresh();
 }
 
-find('examples').addEventListener('click', (e) => {
-  const button = (e.target as HTMLElement).closest<HTMLElement>('[data-example]');
-  if (button) showExample(button.dataset.example as ExampleId);
-});
-
-showExample(example);
+showExample();
 showNote();

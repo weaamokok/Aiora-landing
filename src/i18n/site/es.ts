@@ -293,8 +293,6 @@ export default {
     noScript: 'Esta herramienta necesita JavaScript. Actívalo y recarga la página.',
     canvas: 'Tu vision board. Toca una foto para ajustarla.',
     exampleNote: 'Esto es un ejemplo. Añade tus fotos para hacerlo tuyo.',
-    examplesLabel: 'Ejemplos',
-    examples: { health: 'Salud', workout: 'Ejercicio', money: 'Dinero', travel: 'Viajes', selfcare: 'Autocuidado' },
     tapNote: 'Toca una foto para moverla, ampliarla o cambiarla de sitio.',
     clockNote: 'La hora solo está para enseñarte lo que tapa tu pantalla de bloqueo.',
     add: 'Añadir fotos',

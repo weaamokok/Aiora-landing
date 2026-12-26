@@ -293,8 +293,6 @@ export default {
     noScript: 'Bu araç için JavaScript gerekiyor. Açıp sayfayı yenile.',
     canvas: 'Vizyon panon. Düzenlemek için bir fotoğrafa dokun.',
     exampleNote: 'Bu bir örnek. Kendi fotoğraflarını ekle, senin olsun.',
-    examplesLabel: 'Örnekler',
-    examples: { health: 'Sağlık', workout: 'Spor', money: 'Para', travel: 'Seyahat', selfcare: 'Öz bakım' },
     tapNote: 'Bir fotoğrafa dokun; taşı, yakınlaştır ya da yerini değiştir.',
     clockNote: 'Saat yalnızca kilit ekranının neyi kapattığını göstermek için burada.',
     add: 'Fotoğraf ekle',
