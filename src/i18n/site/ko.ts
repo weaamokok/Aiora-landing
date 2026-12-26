@@ -295,6 +295,8 @@ export default {
     noScript: '이 도구를 쓰려면 JavaScript가 필요해요. 켠 다음 페이지를 새로고침해 주세요.',
     canvas: '내 비전보드. 사진을 누르면 조정할 수 있어요.',
     exampleNote: '이건 예시예요. 내 사진을 추가해 나만의 보드로 만들어 보세요.',
+    examplesLabel: '예시 보드',
+    examples: { health: '건강', workout: '운동', money: '돈', travel: '여행', selfcare: '셀프케어' },
     tapNote: '사진을 누르면 옮기거나 확대하거나 자리를 바꿀 수 있어요.',
     clockNote: '시계는 잠금 화면에서 가려지는 부분을 보여주려고 넣었어요.',
     add: '사진 추가',

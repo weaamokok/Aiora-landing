@@ -3,7 +3,7 @@ import { grade, moods, type MoodId } from './moods.ts';
 const PREVIEW = 560;
 
 interface Entry {
-  open(): Promise<ImageBitmap | HTMLCanvasElement>;
+  open(): Promise<ImageBitmap>;
   preview: HTMLCanvasElement;
   graded?: { mood: MoodId; canvas: HTMLCanvasElement };
 }
@@ -43,16 +43,12 @@ export class PhotoStore {
   }
 
   /** Throws when the browser can't read the file, such as HEIC outside Safari. */
-  async addFile(file: File): Promise<{ id: string; aspect: number }> {
+  async addFile(file: Blob): Promise<{ id: string; aspect: number }> {
     const open = () => createImageBitmap(file, { imageOrientation: 'from-image' });
     const bitmap = await open();
     const preview = scaled(bitmap, PREVIEW);
     bitmap.close();
     return this.#keep(preview, open);
-  }
-
-  addDrawing(canvas: HTMLCanvasElement): { id: string; aspect: number } {
-    return this.#keep(scaled(canvas, PREVIEW), async () => canvas);
   }
 
   remove(id: string): void {
@@ -70,7 +66,7 @@ export class PhotoStore {
       const original = await entry.open().catch(() => null);
       if (original) {
         const canvas = recolour(scaled(original, longSide), mood);
-        if ('close' in original) original.close();
+        original.close();
         return canvas;
       }
     }

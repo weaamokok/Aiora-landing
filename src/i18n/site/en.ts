@@ -399,6 +399,8 @@ export const en = {
     noScript: 'The board maker needs JavaScript. Turn it on and reload the page.',
     canvas: 'Your vision board. Tap a photo to adjust it.',
     exampleNote: 'This is an example. Add your photos to make it yours.',
+    examplesLabel: 'Example boards',
+    examples: { health: 'Health', workout: 'Workout', money: 'Money', travel: 'Travel', selfcare: 'Self-care' },
     tapNote: 'Tap a photo to move, zoom or swap it.',
     clockNote: 'The clock is only here to show what your lock screen covers.',
     add: 'Add photos',
